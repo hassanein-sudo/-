@@ -8,100 +8,34 @@
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-      --primary: #1e3a8a;
-      --primary-hover: #1d4ed8;
-      --secondary: #0f766e;
-      --success: #15803d;
-      --warning: #b45309;
-      --danger: #b91c1c;
-      --info: #0369a1;
-      --radius: 10px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --bg: #f1f5f9; --surface: #ffffff; --surface-alt: #f8fafc; --border: #e2e8f0;
+      --text: #0f172a; --muted: #64748b; --primary: #1e3a8a; --primary-hover: #1d4ed8;
+      --secondary: #0f766e; --success: #15803d; --warning: #b45309; --danger: #b91c1c;
+      --info: #0369a1; --radius: 10px; --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     }
-
     * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      direction: rtl;
-    }
-
+    body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; direction: rtl; }
     h1, h2, h3, h4 { margin: 0 0 8px 0; font-weight: 700; }
     .muted { color: var(--muted); font-size: 0.9rem; }
     .hidden { display: none !important; }
     .mt-8 { margin-top: 8px; }
     .mt-16 { margin-top: 16px; }
-
-    .topbar {
-      background: #0f172a;
-      color: #fff;
-      padding: 12px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
+    .topbar { background: #0f172a; color: #fff; padding: 12px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 50; }
     .topbar-brand { display: flex; align-items: center; gap: 12px; }
-    .brand-logo {
-      width: 40px; height: 40px; border-radius: 8px;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 1rem;
-    }
+    .brand-logo { width: 40px; height: 40px; border-radius: 8px; background: linear-gradient(135deg, #2563eb, #0ea5e9); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; }
     .topbar h1 { font-size: 1.05rem; margin: 0; }
     .subtitle { font-size: 0.8rem; color: #94a3b8; }
     .topbar-status { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-
     .container { max-width: 1320px; margin: 20px auto; padding: 0 16px; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .card-header {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 10px; margin-bottom: 12px; padding-bottom: 8px;
-      border-bottom: 1px solid var(--border); flex-wrap: wrap;
-    }
-
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+    .card-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow);
-    }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
     .kpi-label { font-size: 0.82rem; color: var(--muted); }
     .kpi-value { font-size: 1.3rem; font-weight: 800; margin: 4px 0; }
     .kpi-sub { font-size: 0.78rem; }
-
-    .btn {
-      border: 1px solid transparent; border-radius: 7px;
-      padding: 8px 14px; font-size: 0.9rem; font-weight: 600;
-      cursor: pointer; font-family: inherit; transition: 0.15s ease;
-    }
+    .btn { border: 1px solid transparent; border-radius: 7px; padding: 8px 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer; font-family: inherit; transition: 0.15s ease; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-sm { padding: 5px 10px; font-size: 0.82rem; }
     .btn-block { width: 100%; }
@@ -114,11 +48,7 @@
     .topbar .btn-outline { border-color: #475569; color: #e2e8f0; }
     .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
     .file-label { display: inline-flex; align-items: center; }
-
-    .badge {
-      display: inline-block; padding: 3px 9px; border-radius: 999px;
-      font-size: 0.75rem; font-weight: 700;
-    }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
     .badge-online { background: #dcfce7; color: #166534; }
     .badge-offline { background: #fee2e2; color: #991b1b; }
     .badge-info { background: #e0f2fe; color: #075985; }
@@ -126,113 +56,50 @@
     .badge-success { background: #dcfce7; color: #166534; }
     .badge-danger { background: #fee2e2; color: #991b1b; }
     .badge-neutral { background: #e2e8f0; color: #334155; }
-
     .form-grid { display: flex; flex-direction: column; gap: 12px; }
     .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .form-group { display: flex; flex-direction: column; gap: 4px; }
     .form-group label { font-size: 0.85rem; font-weight: 600; }
-
-    input, select {
-      padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px;
-      font-family: inherit; font-size: 0.92rem; background: #fff;
-    }
-
-    .info-box, .custom-box {
-      background: var(--surface-alt); border: 1px solid var(--border);
-      border-radius: 8px; padding: 10px 12px; font-size: 0.86rem;
-    }
-
+    input, select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px; font-family: inherit; font-size: 0.92rem; background: #fff; }
+    .info-box, .custom-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.86rem; }
     .app-shell { display: grid; grid-template-columns: 270px 1fr; min-height: calc(100vh - 64px); }
-
-    .sidebar {
-      background: var(--surface); border-left: 1px solid var(--border);
-      padding: 14px; display: flex; flex-direction: column; gap: 14px;
-    }
-
-    .day-card {
-      background: #f8fafc; border: 1px solid var(--border);
-      border-radius: 9px; padding: 12px;
-    }
-
-    .day-meta {
-      display: flex; justify-content: space-between; align-items: center;
-      font-weight: 700; margin-bottom: 10px;
-    }
-
-    .time-meter-label {
-      display: flex; justify-content: space-between;
-      font-size: 0.82rem; margin-bottom: 4px;
-    }
-
+    .sidebar { background: var(--surface); border-left: 1px solid var(--border); padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .day-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 12px; }
+    .day-meta { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 10px; }
+    .time-meter-label { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; }
     .progress-bar { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; background: var(--primary); transition: width 0.2s ease; }
-
     .nav-menu { display: flex; flex-direction: column; gap: 4px; }
-
-    .nav-btn {
-      text-align: right; background: transparent; border: none;
-      padding: 9px 12px; border-radius: 7px; font-family: inherit;
-      font-size: 0.92rem; font-weight: 600; color: var(--text);
-      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
-    }
+    .nav-btn { text-align: right; background: transparent; border: none; padding: 9px 12px; border-radius: 7px; font-family: inherit; font-size: 0.92rem; font-weight: 600; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
     .nav-btn:hover { background: #f1f5f9; }
     .nav-btn.active { background: #dbeafe; color: var(--primary); }
-
-    .nav-count {
-      background: var(--danger); color: #fff; font-size: 0.72rem;
-      padding: 1px 7px; border-radius: 999px;
-    }
+    .nav-count { background: var(--danger); color: #fff; font-size: 0.72rem; padding: 1px 7px; border-radius: 999px; }
     .nav-count.zero { background: #cbd5e1; color: #334155; }
     .sidebar-footer { margin-top: auto; }
     .main-content { padding: 18px; overflow-x: hidden; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
-
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; }
     th { background: var(--surface-alt); color: var(--muted); font-weight: 700; }
-
     .saved-list, .inbox-list, .actions-grid { display: flex; flex-direction: column; gap: 10px; }
-
-    .item-card {
-      border: 1px solid var(--border); border-radius: 8px;
-      padding: 12px; background: var(--surface-alt);
-    }
-    .item-card-header {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 8px; margin-bottom: 6px; flex-wrap: wrap;
-    }
-
+    .item-card { border: 1px solid var(--border); border-radius: 8px; padding: 12px; background: var(--surface-alt); }
+    .item-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
     .decision-options { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-    .decision-opt-btn {
-      text-align: right; padding: 10px 12px; border: 1px solid var(--border);
-      border-radius: 7px; background: #fff; cursor: pointer; font-family: inherit;
-    }
+    .decision-opt-btn { text-align: right; padding: 10px 12px; border: 1px solid var(--border); border-radius: 7px; background: #fff; cursor: pointer; font-family: inherit; }
     .decision-opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
-
-    .activity-log {
-      margin: 0; padding-right: 18px; font-size: 0.85rem;
-      max-height: 220px; overflow-y: auto;
-    }
+    .activity-log { margin: 0; padding-right: 18px; font-size: 0.85rem; max-height: 220px; overflow-y: auto; }
     .activity-log li { margin-bottom: 5px; }
-
-    .toast {
-      background: #0f172a; color: #fff; padding: 10px 14px;
-      border-radius: 8px; margin-bottom: 14px; font-size: 0.9rem;
-    }
-
+    .toast { background: #0f172a; color: #fff; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 0.9rem; }
     .alert { padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; font-weight: 600; }
     .alert-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
     .alert-warning { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-
     .chart-box { width: 100%; min-height: 210px; overflow-x: auto; }
     .econ-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
     .tests-output { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; font-size: 0.85rem; }
-
     .text-success { color: var(--success); }
     .text-danger { color: var(--danger); }
     .text-warning { color: var(--warning); }
-
     @media (max-width: 960px) {
       .app-shell { grid-template-columns: 1fr; }
       .sidebar { border-left: none; border-bottom: 1px solid var(--border); }
@@ -250,10 +117,9 @@
         <span id="header-company-subtitle" class="subtitle">نظام محاكاة اقتصادية وإدارية متكامل</span>
       </div>
     </div>
-
     <div class="topbar-status">
-      <div id="connection-badge" class="badge badge-offline" title="حالة الاتصال بالاقتصاد الحقيقي">جارٍ التحقق...</div>
-      <div id="econ-age-badge" class="badge badge-neutral" title="حداثة البيانات الاقتصادية">بيانات مرجعية</div>
+      <div id="connection-badge" class="badge badge-offline">جارٍ التحقق...</div>
+      <div id="econ-age-badge" class="badge badge-neutral">بيانات مرجعية</div>
       <div id="autosave-badge" class="badge badge-info hidden">تم الحفظ تلقائياً</div>
       <button id="btn-back-lobby" class="btn btn-sm btn-outline hidden">إدارة الشركات</button>
     </div>
@@ -285,36 +151,24 @@
         <form id="new-company-form" class="form-grid">
           <div class="form-group">
             <label for="comp-name">اسم الشركة</label>
-            <input type="text" id="comp-name" required placeholder="مثال: النخبة للحلول الذكية" value="شركة الأفق للتقنية" />
+            <input type="text" id="comp-name" required value="شركة الأفق للتقنية" />
           </div>
-
           <div class="form-group">
             <label for="comp-sector">مجال النشاط</label>
             <select id="comp-sector" required></select>
           </div>
-
           <div id="custom-sector-box" class="custom-box hidden">
             <div class="form-group">
               <label for="custom-sector-name">وصف النشاط الحر</label>
               <input type="text" id="custom-sector-name" placeholder="مثال: صيانة أجهزة طبية" />
             </div>
             <div class="form-row-2">
-              <div class="form-group">
-                <label for="custom-import-dep">الاعتماد على الاستيراد (%)</label>
-                <input type="number" id="custom-import-dep" min="0" max="100" value="30" />
-              </div>
-              <div class="form-group">
-                <label for="custom-margin">هامش الربح الأساسي (%)</label>
-                <input type="number" id="custom-margin" min="10" max="70" value="35" />
-              </div>
+              <div class="form-group"><label for="custom-import-dep">الاعتماد على الاستيراد (%)</label><input type="number" id="custom-import-dep" min="0" max="100" value="30" /></div>
+              <div class="form-group"><label for="custom-margin">هامش الربح الأساسي (%)</label><input type="number" id="custom-margin" min="10" max="70" value="35" /></div>
             </div>
           </div>
-
           <div class="form-row-2">
-            <div class="form-group">
-              <label for="comp-capital">رأس المال الأولي (وحدة نقدية)</label>
-              <input type="number" id="comp-capital" min="50000" max="10000000" step="10000" value="500000" required />
-            </div>
+            <div class="form-group"><label for="comp-capital">رأس المال الأولي (وحدة نقدية)</label><input type="number" id="comp-capital" min="50000" max="10000000" step="10000" value="500000" required /></div>
             <div class="form-group">
               <label for="comp-location">الموقع / السوق المستهدف</label>
               <select id="comp-location">
@@ -325,7 +179,6 @@
               </select>
             </div>
           </div>
-
           <div class="form-row-2">
             <div class="form-group">
               <label for="comp-customers">نوع العملاء المستهدفين</label>
@@ -346,7 +199,6 @@
               </select>
             </div>
           </div>
-
           <div class="form-group">
             <label for="comp-difficulty">مستوى الصعوبة والواقعية</label>
             <select id="comp-difficulty">
@@ -355,9 +207,7 @@
               <option value="balanced">مبتدئ متوازن (طلب مستقر نسبياً للتعلم)</option>
             </select>
           </div>
-
           <div id="sector-preview-box" class="info-box"></div>
-
           <button type="submit" class="btn btn-primary btn-block">تأسيس الشركة وبدء الإدارة</button>
         </form>
       </div>
@@ -384,13 +234,8 @@
           <span id="ui-season-badge" class="badge badge-info">موسم اعتيادي</span>
         </div>
         <div class="time-meter">
-          <div class="time-meter-label">
-            <span>ساعات العمل المتبقية اليوم</span>
-            <strong id="ui-hours-left">8.0 / 8.0 س</strong>
-          </div>
-          <div class="progress-bar">
-            <div id="ui-hours-bar" class="progress-fill" style="width: 100%"></div>
-          </div>
+          <div class="time-meter-label"><span>ساعات العمل المتبقية اليوم</span><strong id="ui-hours-left">8.0 / 8.0 س</strong></div>
+          <div class="progress-bar"><div id="ui-hours-bar" class="progress-fill" style="width: 100%"></div></div>
         </div>
         <button id="btn-next-day" class="btn btn-primary btn-block mt-8">إنهاء اليوم والانتقال لليوم التالي</button>
       </div>
@@ -406,7 +251,6 @@
         <button class="nav-btn" data-tab="econ">الاقتصاد الحقيقي والمزامنة</button>
         <button class="nav-btn" data-tab="reports">التقارير والتقييم</button>
       </nav>
-
       <div class="sidebar-footer">
         <button id="btn-export-save" class="btn btn-sm btn-outline btn-block">تصدير ملف الحفظ (JSON)</button>
       </div>
@@ -419,111 +263,51 @@
       <section id="tab-dashboard" class="tab-panel active">
         <div class="kpi-grid" id="dashboard-kpis"></div>
         <div class="grid-2 mt-16">
-          <div class="card">
-            <div class="card-header"><h3>الأداء المالي عبر الزمن (الإيرادات مقابل النقدية)</h3></div>
-            <div id="chart-financial-history" class="chart-box"></div>
-          </div>
-          <div class="card">
-            <div class="card-header"><h3>ملخص العمليات والتنبيهات الفورية</h3></div>
-            <div id="dashboard-alerts"></div>
-            <h4 class="mt-16">آخر الأحداث في السجل اليومي</h4>
-            <ul id="dashboard-log" class="activity-log"></ul>
-          </div>
+          <div class="card"><div class="card-header"><h3>الأداء المالي عبر الزمن (الإيرادات مقابل النقدية)</h3></div><div id="chart-financial-history" class="chart-box"></div></div>
+          <div class="card"><div class="card-header"><h3>ملخص العمليات والتنبيهات الفورية</h3></div><div id="dashboard-alerts"></div><h4 class="mt-16">آخر الأحداث في السجل اليومي</h4><ul id="dashboard-log" class="activity-log"></ul></div>
         </div>
       </section>
 
       <section id="tab-time" class="tab-panel">
         <div class="grid-2">
-          <div class="card">
-            <div class="card-header">
-              <h3>جدول الأعمال اليومي للمدير (8 ساعات عمل)</h3>
-              <span class="muted">لا يمكن تنفيذ جميع المهام في يوم واحد</span>
-            </div>
-            <div id="daily-actions-list" class="actions-grid"></div>
-          </div>
-          <div class="card">
-            <div class="card-header"><h3>الطلبات والعقود ذات المواعيد النهائية</h3></div>
-            <div id="orders-list"></div>
-          </div>
+          <div class="card"><div class="card-header"><h3>جدول الأعمال اليومي للمدير (8 ساعات عمل)</h3><span class="muted">لا يمكن تنفيذ جميع المهام في يوم واحد</span></div><div id="daily-actions-list" class="actions-grid"></div></div>
+          <div class="card"><div class="card-header"><h3>الطلبات والعقود ذات المواعيد النهائية</h3></div><div id="orders-list"></div></div>
         </div>
       </section>
 
       <section id="tab-inbox" class="tab-panel">
-        <div class="card">
-          <div class="card-header">
-            <h3>صندوق الرسائل والمواقف الإدارية</h3>
-            <span class="muted">اقرأ البيانات والمخاطر ثم اتخذ قرارك بنفسك</span>
-          </div>
-          <div id="inbox-list" class="inbox-list"></div>
-        </div>
+        <div class="card"><div class="card-header"><h3>صندوق الرسائل والمواقف الإدارية</h3><span class="muted">اقرأ البيانات والمخاطر ثم اتخذ قرارك بنفسك</span></div><div id="inbox-list" class="inbox-list"></div></div>
       </section>
 
       <section id="tab-finance" class="tab-panel">
         <div class="grid-2">
-          <div class="card">
-            <div class="card-header"><h3>قائمة الدخل للشهر الحالي</h3></div>
-            <div id="finance-income-statement"></div>
-          </div>
-          <div class="card">
-            <div class="card-header"><h3>الميزانية العمومية (الأصول = الالتزامات + حقوق الملكية)</h3></div>
-            <div id="finance-balance-sheet"></div>
-          </div>
+          <div class="card"><div class="card-header"><h3>قائمة الدخل للشهر الحالي</h3></div><div id="finance-income-statement"></div></div>
+          <div class="card"><div class="card-header"><h3>الميزانية العمومية (الأصول = الالتزامات + حقوق الملكية)</h3></div><div id="finance-balance-sheet"></div></div>
         </div>
         <div class="grid-2 mt-16">
-          <div class="card">
-            <div class="card-header"><h3>مؤشرات التحليل المالي</h3></div>
-            <div id="finance-ratios"></div>
-          </div>
-          <div class="card">
-            <div class="card-header"><h3>التمويل والقروض البنكية</h3></div>
-            <div id="finance-loans"></div>
-          </div>
+          <div class="card"><div class="card-header"><h3>مؤشرات التحليل المالي</h3></div><div id="finance-ratios"></div></div>
+          <div class="card"><div class="card-header"><h3>التمويل والقروض البنكية</h3></div><div id="finance-loans"></div></div>
         </div>
       </section>
 
       <section id="tab-hr" class="tab-panel">
         <div class="grid-2">
-          <div class="card">
-            <div class="card-header">
-              <h3>فريق العمل الحالي</h3>
-              <div id="hr-summary-badges"></div>
-            </div>
-            <div id="hr-staff-list"></div>
-          </div>
-          <div class="card">
-            <div class="card-header">
-              <h3>سوق التوظيف (مرشحون متاحون)</h3>
-              <button id="btn-refresh-candidates" class="btn btn-sm btn-outline">تحديث المرشحين (1 س)</button>
-            </div>
-            <div id="hr-candidates-list"></div>
-          </div>
+          <div class="card"><div class="card-header"><h3>فريق العمل الحالي</h3><div id="hr-summary-badges"></div></div><div id="hr-staff-list"></div></div>
+          <div class="card"><div class="card-header"><h3>سوق التوظيف (مرشحون متاحون)</h3><button id="btn-refresh-candidates" class="btn btn-sm btn-outline">تحديث المرشحين (1 س)</button></div><div id="hr-candidates-list"></div></div>
         </div>
       </section>
 
       <section id="tab-market" class="tab-panel">
         <div class="grid-2">
-          <div class="card">
-            <div class="card-header"><h3>سياسة التسعير والتسويق والمخزون</h3></div>
-            <div id="market-controls"></div>
-          </div>
-          <div class="card">
-            <div class="card-header"><h3>الحصة السوقية والمنافسون</h3></div>
-            <div id="chart-market-share" class="chart-box"></div>
-            <div id="competitors-table" class="mt-16"></div>
-          </div>
+          <div class="card"><div class="card-header"><h3>سياسة التسعير والتسويق والمخزون</h3></div><div id="market-controls"></div></div>
+          <div class="card"><div class="card-header"><h3>الحصة السوقية والمنافسون</h3></div><div id="chart-market-share" class="chart-box"></div><div id="competitors-table" class="mt-16"></div></div>
         </div>
       </section>
 
       <section id="tab-invest" class="tab-panel">
         <div class="grid-2">
-          <div class="card">
-            <div class="card-header"><h3>تطوير الشركة والتوسع التشغيلي</h3></div>
-            <div id="invest-internal-list"></div>
-          </div>
-          <div class="card">
-            <div class="card-header"><h3>الاستثمارات المالية والأصول الخارجية</h3></div>
-            <div id="invest-external-list"></div>
-          </div>
+          <div class="card"><div class="card-header"><h3>تطوير الشركة والتوسع التشغيلي</h3></div><div id="invest-internal-list"></div></div>
+          <div class="card"><div class="card-header"><h3>الاستثمارات المالية والأصول الخارجية</h3></div><div id="invest-external-list"></div></div>
         </div>
       </section>
 
@@ -544,1288 +328,21 @@
 
       <section id="tab-reports" class="tab-panel">
         <div class="grid-2">
-          <div class="card">
-            <div class="card-header"><h3>تقييم الأداء الإداري (7 محاور)</h3></div>
-            <div id="evaluation-panel"></div>
-          </div>
-          <div class="card">
-            <div class="card-header"><h3>التقارير الشهرية المغلقة</h3></div>
-            <div id="monthly-reports-list"></div>
-          </div>
+          <div class="card"><div class="card-header"><h3>تقييم الأداء الإداري (7 محاور)</h3></div><div id="evaluation-panel"></div></div>
+          <div class="card"><div class="card-header"><h3>التقارير الشهرية المغلقة</h3></div><div id="monthly-reports-list"></div></div>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- 1. القطاعات -->
   <script>
-  (function (global) {
-    'use strict';
-    const SECTORS = {
-      tech_software: {
-        id: 'tech_software', name: 'شركة تقنية وبرمجيات',
-        description: 'تكلفة ثابتة للرواتب وتطوير مستمر، طلب مرتفع في الشركات، حساسية متوسطة للطاقة وأسعار الصرف.',
-        unitName: 'اشتراك / مشروع برمجي', basePrice: 1200, variableCostRatio: 0.22,
-        fixedOverheadDaily: 850, importDependency: 0.25, energySensitivity: 0.20,
-        demandElasticity: 1.25, baseDailyDemand: 7, initialStaffRole: 'مطور برمجيات',
-        recommendedCapital: 350000, usesPhysicalInventory: false, seasonalityPeakMonth: [3, 9, 11]
-      },
-      manufacturing: {
-        id: 'manufacturing', name: 'مصنع إنتاج',
-        description: 'يعتمد على الآلات والمواد الخام والطاقة. يتأثر بشدة بتغير أسعار الصرف والوقود وسلاسل الإمداد.',
-        unitName: 'وحدة إنتاجية', basePrice: 450, variableCostRatio: 0.55,
-        fixedOverheadDaily: 1600, importDependency: 0.60, energySensitivity: 0.85,
-        demandElasticity: 1.4, baseDailyDemand: 24, initialStaffRole: 'فني إنتاج',
-        recommendedCapital: 800000, usesPhysicalInventory: true, seasonalityPeakMonth: [4, 8, 12]
-      },
-      design_marketing: {
-        id: 'design_marketing', name: 'شركة تصميم وتسويق',
-        description: 'رأس مال تشغيلي منخفض نسبياً، يعتمد على مهارة الفريق وسمعة السوق، حساس للركود الاقتصادي.',
-        unitName: 'حملة / تصميم', basePrice: 950, variableCostRatio: 0.25,
-        fixedOverheadDaily: 650, importDependency: 0.15, energySensitivity: 0.15,
-        demandElasticity: 1.6, baseDailyDemand: 8, initialStaffRole: 'مصمم ومسوق',
-        recommendedCapital: 200000, usesPhysicalInventory: false, seasonalityPeakMonth: [2, 6, 11]
-      },
-      retail_store: {
-        id: 'retail_store', name: 'متجر تجزئة',
-        description: 'دوران سريع للمخزون، هوامش ربح محدودة، حساس للغاية للقوة الشرائية والتضخم ومواسم البيع.',
-        unitName: 'سلة مبيعات', basePrice: 280, variableCostRatio: 0.65,
-        fixedOverheadDaily: 900, importDependency: 0.40, energySensitivity: 0.35,
-        demandElasticity: 1.85, baseDailyDemand: 35, initialStaffRole: 'مسؤول مبيعات',
-        recommendedCapital: 300000, usesPhysicalInventory: true, seasonalityPeakMonth: [1, 6, 12]
-      },
-      trade_import: {
-        id: 'trade_import', name: 'شركة تجارة واستيراد',
-        description: 'تعتمد مباشرة على أسعار الصرف والجمارك وسلاسل الشحن العالمية. فرص أرباح عالية ومخاطر عملة مرتفعة.',
-        unitName: 'شحنة / حزمة تجارية', basePrice: 1800, variableCostRatio: 0.62,
-        fixedOverheadDaily: 1100, importDependency: 0.88, energySensitivity: 0.45,
-        demandElasticity: 1.5, baseDailyDemand: 9, initialStaffRole: 'أخصائي استيراد ومبيعات',
-        recommendedCapital: 700000, usesPhysicalInventory: true, seasonalityPeakMonth: [3, 7, 10]
-      },
-      restaurant: {
-        id: 'restaurant', name: 'مطعم أو سلسلة مطاعم',
-        description: 'تكاليف غذائية وطاقة مستمرة، يتأثر بتضخم الأسعار وسلامة التوريد ورضا العملاء السريع.',
-        unitName: 'طلب / وجبة متكاملة', basePrice: 180, variableCostRatio: 0.48,
-        fixedOverheadDaily: 1050, importDependency: 0.25, energySensitivity: 0.65,
-        demandElasticity: 1.55, baseDailyDemand: 55, initialStaffRole: 'طاهٍ / مضيف',
-        recommendedCapital: 400000, usesPhysicalInventory: true, seasonalityPeakMonth: [5, 7, 8]
-      },
-      logistics: {
-        id: 'logistics', name: 'شركة نقل ولوجستيات',
-        description: 'حساسية قصوى لأسعار الوقود والطاقة وصيانة الأسطول، ومواعيد التسليم هي المعيار الأساسي.',
-        unitName: 'عملية شحن ونقل', basePrice: 650, variableCostRatio: 0.50,
-        fixedOverheadDaily: 1300, importDependency: 0.35, energySensitivity: 0.95,
-        demandElasticity: 1.2, baseDailyDemand: 16, initialStaffRole: 'منسق نقل وسائق',
-        recommendedCapital: 600000, usesPhysicalInventory: false, seasonalityPeakMonth: [3, 9, 12]
-      },
-      real_estate: {
-        id: 'real_estate', name: 'شركة عقارية',
-        description: 'دورات بيع طويلة، حساسية شديدة لأسعار الفائدة والتضخم والسيولة.',
-        unitName: 'وساطة / وحدة تطوير', basePrice: 8500, variableCostRatio: 0.42,
-        fixedOverheadDaily: 1700, importDependency: 0.30, energySensitivity: 0.30,
-        demandElasticity: 1.75, baseDailyDemand: 1.8, initialStaffRole: 'مستشار عقاري',
-        recommendedCapital: 1200000, usesPhysicalInventory: false, seasonalityPeakMonth: [4, 7, 10]
-      },
-      education: {
-        id: 'education', name: 'شركة تعليم وتدريب',
-        description: 'هوامش ربح جيدة بعد تغطية التكلفة الثابتة، تعتمد على جودة المدربين ومواسم الدراسة.',
-        unitName: 'مقعد تدريبي', basePrice: 700, variableCostRatio: 0.28,
-        fixedOverheadDaily: 750, importDependency: 0.10, energySensitivity: 0.25,
-        demandElasticity: 1.3, baseDailyDemand: 11, initialStaffRole: 'مدرب ومحاضر',
-        recommendedCapital: 250000, usesPhysicalInventory: false, seasonalityPeakMonth: [2, 9, 10]
-      },
-      custom_free: {
-        id: 'custom_free', name: 'مشروع حر (تحديد النشاط يدوياً)',
-        description: 'خصص نشاطك التجاري ونسبة اعتماده على الاستيراد وهامش ربحه كما تريد.',
-        unitName: 'وحدة خدمة / منتج', basePrice: 500, variableCostRatio: 0.45,
-        fixedOverheadDaily: 800, importDependency: 0.30, energySensitivity: 0.40,
-        demandElasticity: 1.4, baseDailyDemand: 14, initialStaffRole: 'أخصائي تشغيل',
-        recommendedCapital: 350000, usesPhysicalInventory: true, seasonalityPeakMonth: [3, 8, 12]
-      }
-    };
-
-    const LOCATIONS = {
-      egypt_cairo: { id: 'egypt_cairo', name: 'مصر – القاهرة الكبرى', demandMult: 1.15, costMult: 1.05, exportShare: 0.05 },
-      egypt_industrial: { id: 'egypt_industrial', name: 'مصر – مدينة صناعية', demandMult: 1.0, costMult: 0.88, exportShare: 0.20 },
-      gulf_market: { id: 'gulf_market', name: 'السوق الخليجي', demandMult: 1.30, costMult: 1.35, exportShare: 0.25 },
-      export_global: { id: 'export_global', name: 'تصدير دولي', demandMult: 1.25, costMult: 1.15, exportShare: 0.80 }
-    };
-
-    const CUSTOMER_TYPES = {
-      b2c_mass: { id: 'b2c_mass', name: 'أفراد – السوق العام', priceMult: 0.95, demandMult: 1.25, creditShare: 0.05 },
-      b2c_premium: { id: 'b2c_premium', name: 'أفراد – الفئة العليا', priceMult: 1.25, demandMult: 0.85, creditShare: 0.10 },
-      b2b_sme: { id: 'b2b_sme', name: 'شركات صغيرة ومتوسطة', priceMult: 1.10, demandMult: 1.05, creditShare: 0.35 },
-      b2b_enterprise: { id: 'b2b_enterprise', name: 'مؤسسات كبرى', priceMult: 1.35, demandMult: 0.78, creditShare: 0.55 }
-    };
-
-    const STRATEGIES = {
-      balanced: { id: 'balanced', name: 'متوازنة', priceOffset: 1.0, marketingBoost: 1.0, riskMult: 1.0 },
-      cost_leader: { id: 'cost_leader', name: 'قيادة التكلفة', priceOffset: 0.88, marketingBoost: 1.1, riskMult: 0.95 },
-      differentiation: { id: 'differentiation', name: 'التميز والجودة', priceOffset: 1.18, marketingBoost: 0.95, riskMult: 1.05 },
-      aggressive_growth: { id: 'aggressive_growth', name: 'نمو هجومي', priceOffset: 0.96, marketingBoost: 1.3, riskMult: 1.25 }
-    };
-
-    const DIFFICULTIES = {
-      balanced: { id: 'balanced', name: 'مبتدئ متوازن', demandMult: 1.12, costMult: 0.92, crisisFreq: 0.65, competitorAggression: 0.75 },
-      realistic: { id: 'realistic', name: 'واقعي', demandMult: 1.0, costMult: 1.0, crisisFreq: 1.0, competitorAggression: 1.0 },
-      hard: { id: 'hard', name: 'تنافسي صعب', demandMult: 0.88, costMult: 1.10, crisisFreq: 1.35, competitorAggression: 1.3 }
-    };
-
-    function getSectorConfig(sectorId, customOverrides) {
-      const base = SECTORS[sectorId] || SECTORS.custom_free;
-      const cfg = Object.assign({}, base);
-      if (sectorId === 'custom_free' && customOverrides) {
-        if (customOverrides.customName) cfg.name = customOverrides.customName;
-        if (typeof customOverrides.importDependency === 'number') {
-          cfg.importDependency = Math.max(0, Math.min(1, customOverrides.importDependency / 100));
-        }
-        if (typeof customOverrides.marginPercent === 'number') {
-          const m = Math.max(10, Math.min(70, customOverrides.marginPercent)) / 100;
-          cfg.variableCostRatio = Number((1 - m).toFixed(2));
-        }
-      }
-      return cfg;
-    }
-
-    global.BizSim = global.BizSim || {};
-    global.BizSim.Sectors = { SECTORS, LOCATIONS, CUSTOMER_TYPES, STRATEGIES, DIFFICULTIES, getSectorConfig };
-  })(window);
+    window.addEventListener('error', function (e) {
+      var el = document.getElementById('lobby-tests-output');
+      if (el) { el.classList.remove('hidden'); el.innerHTML += '<div style="color:#fca5a5">خطأ: ' + e.message + '</div>'; }
+    });
   </script>
-
-  <!-- 2. قاعدة البيانات المحلية IndexedDB -->
-  <script>
-  (function (global) {
-    'use strict';
-    const DB_NAME = 'BizSimDB';
-    const DB_VERSION = 1;
-    const STORE_COMPANIES = 'companies';
-    const STORE_META = 'meta';
-    let dbPromise = null;
-
-    function openDB() {
-      if (dbPromise) return dbPromise;
-      dbPromise = new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, DB_VERSION);
-        req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(STORE_COMPANIES)) db.createObjectStore(STORE_COMPANIES, { keyPath: 'id' });
-          if (!db.objectStoreNames.contains(STORE_META)) db.createObjectStore(STORE_META, { keyPath: 'key' });
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-      return dbPromise;
-    }
-
-    async function saveCompany(companyState) {
-      const db = await openDB();
-      companyState.updatedAt = new Date().toISOString();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_COMPANIES, 'readwrite');
-        tx.objectStore(STORE_COMPANIES).put(companyState);
-        tx.oncomplete = () => resolve(true);
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
-    async function loadCompany(id) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_COMPANIES, 'readonly');
-        const req = tx.objectStore(STORE_COMPANIES).get(id);
-        req.onsuccess = () => resolve(req.result || null);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function listCompanies() {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_COMPANIES, 'readonly');
-        const req = tx.objectStore(STORE_COMPANIES).getAll();
-        req.onsuccess = () => resolve((req.result || []).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || '')));
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function deleteCompany(id) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_COMPANIES, 'readwrite');
-        tx.objectStore(STORE_COMPANIES).delete(id);
-        tx.oncomplete = () => resolve(true);
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
-    async function saveEconCache(econCache) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_META, 'readwrite');
-        tx.objectStore(STORE_META).put({ key: 'econ_cache', data: econCache });
-        tx.oncomplete = () => resolve(true);
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
-    async function loadEconCache() {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_META, 'readonly');
-        const req = tx.objectStore(STORE_META).get('econ_cache');
-        req.onsuccess = () => resolve(req.result ? req.result.data : null);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    function exportCompanyJSON(companyState) {
-      return JSON.stringify({ app: 'BizSim', version: 1, exportedAt: new Date().toISOString(), company: companyState }, null, 2);
-    }
-
-    function parseImportedJSON(jsonStr) {
-      const parsed = JSON.parse(jsonStr);
-      const company = parsed.company || parsed;
-      if (!company || !company.id || !company.finance || !company.sector) {
-        throw new Error('ملف الحفظ غير صالح أو تنسيقه غير مدعوم.');
-      }
-      return company;
-    }
-
-    global.BizSim = global.BizSim || {};
-    global.BizSim.DB = { saveCompany, loadCompany, listCompanies, deleteCompany, saveEconCache, loadEconCache, exportCompanyJSON, parseImportedJSON };
-  })(window);
-  </script>
-
-  <!-- 3. المزامنة مع الاقتصاد الحقيقي -->
-  <script>
-  (function (global) {
-    'use strict';
-
-    function getDefaultBaseline() {
-      return {
-        isLiveSynced: false,
-        lastAttemptAt: null,
-        lastSuccessAt: null,
-        lastSyncStatus: 'لم تتم المزامنة بعد – استخدام حزمة البيانات المرجعية المحلية',
-        syncIntervalHours: 24,
-        confirmedIndicators: {
-          fxUsdEgp: {
-            label: 'سعر صرف الدولار مقابل الجنيه (USD/EGP)',
-            value: 48.5, unit: 'ج.م',
-            source: 'حزمة مرجعية مدمجة (تُحدّث من Open ER API عند الاتصال)',
-            sourceDate: 'مرجعي مدمج', fetchedAt: null,
-            reliability: 'مرجعية مدمجة (غير محدثة لحظياً)', category: 'real_confirmed'
-          },
-          inflationEgypt: {
-            label: 'معدل التضخم السنوي (مصر – مرجعي/البنك الدولي)',
-            value: 26.5, unit: '%',
-            source: 'بيانات مرجعية تاريخية (تُحدّث من World Bank API عند الاتصال)',
-            sourceDate: 'مرجعي مدمج', fetchedAt: null,
-            reliability: 'مرجعية مدمجة', category: 'real_confirmed'
-          },
-          inflationGlobal: {
-            label: 'التضخم في الولايات المتحدة / المرجع العالمي',
-            value: 3.1, unit: '%',
-            source: 'بيانات مرجعية تاريخية (تُحدّث من World Bank API عند الاتصال)',
-            sourceDate: 'مرجعي مدمج', fetchedAt: null,
-            reliability: 'مرجعية مدمجة', category: 'real_confirmed'
-          },
-          interestRateBase: {
-            label: 'سعر الفائدة الإقراضي الأساسي التقديري',
-            value: 24.0, unit: '% سنوياً',
-            source: 'مؤشر مرجعي للسياسة النقدية',
-            sourceDate: 'مرجعي مدمج', fetchedAt: null,
-            reliability: 'متوسطة (مرجعية)', category: 'real_confirmed'
-          },
-          energyIndex: {
-            label: 'مؤشر تكلفة الطاقة والوقود العالمي',
-            value: 105, unit: 'نقطة (أساس 100)',
-            source: 'مرجعي مدمج للطاقة والشحن',
-            sourceDate: 'مرجعي مدمج', fetchedAt: null,
-            reliability: 'مرجعية مدمجة', category: 'real_confirmed'
-          }
-        },
-        analyticalEstimates: [],
-        uncertainForecasts: [],
-        detectedRealEvents: []
-      };
-    }
-
-    function rebuildDerivedAnalysis(econData) {
-      const fx = econData.confirmedIndicators.fxUsdEgp.value;
-      const inf = econData.confirmedIndicators.inflationEgypt.value;
-      const rate = econData.confirmedIndicators.interestRateBase.value;
-      const energy = econData.confirmedIndicators.energyIndex.value;
-
-      econData.analyticalEstimates = [
-        {
-          title: 'ضغط تكاليف الاستيراد والمواد الخام',
-          detail: `استناداً إلى سعر الصرف (${fx.toFixed(2)}) ومؤشر الطاقة (${energy})، تواجه الأنشطة المعتمدة على مدخلات أجنبية ضغطاً يقدّر بنحو ${Math.round(((fx / 45) - 1) * 40 + ((energy / 100) - 1) * 30)}% مقارنة ببيئة مستقرة.`,
-          category: 'analytical_estimate'
-        },
-        {
-          title: 'تآكل القوة الشرائية للعملاء',
-          detail: `معدل التضخم الحالي (${inf.toFixed(1)}%) يرفع حساسية المستهلكين للأسعار، خصوصاً في تجارة التجزئة والمطاعم.`,
-          category: 'analytical_estimate'
-        },
-        {
-          title: 'تكلفة التمويل والاقتراض',
-          detail: `مع سعر فائدة سنوي عند (${rate.toFixed(1)}%)، تتطلب القروض عائد استثمار مرتفعاً لتجنب تآكل الأرباح.`,
-          category: 'analytical_estimate'
-        }
-      ];
-
-      econData.uncertainForecasts = [
-        {
-          title: 'توقع غير مؤكد: مسار التضخم خلال 3–6 أشهر',
-          detail: 'قد يتباطأ التضخم تدريجياً إذا استقرت أسعار الصرف والطاقة، لكن أي اضطراب في سلاسل الإمداد قد يعكس هذا المسار. (توقع غير مضمون)',
-          category: 'uncertain_forecast'
-        },
-        {
-          title: 'توقع غير مؤكد: تحول سلوك الإنفاق',
-          detail: 'يحتمل اتجاه العملاء نحو البدائل الاقتصادية الأقل سعراً أو تأجيل المشتريات الكمالية.',
-          category: 'uncertain_forecast'
-        }
-      ];
-
-      const events = [];
-      if (inf >= 20) {
-        events.push({
-          id: `real_inf_${Math.floor(inf)}`, type: 'inflation_wave',
-          title: 'تقرير اقتصادي واقعي: ضغوط تضخمية مرتفعة',
-          source: econData.confirmedIndicators.inflationEgypt.source,
-          eventDate: econData.confirmedIndicators.inflationEgypt.sourceDate,
-          summary: `تشير البيانات الاقتصادية إلى بلوغ معدل التضخم ${inf.toFixed(1)}%.`,
-          affectedSectors: ['retail_store', 'restaurant', 'manufacturing', 'trade_import']
-        });
-      }
-      if (fx >= 47) {
-        events.push({
-          id: `real_fx_${Math.floor(fx)}`, type: 'fx_pressure',
-          title: 'تقرير اقتصادي واقعي: تغير ملموس في سعر الصرف',
-          source: econData.confirmedIndicators.fxUsdEgp.source,
-          eventDate: econData.confirmedIndicators.fxUsdEgp.sourceDate,
-          summary: `بلغ سعر صرف الدولار المرجعي ${fx.toFixed(2)}، مما يرفع تكلفة الاستيراد ويزيد عائدات التصدير.`,
-          affectedSectors: ['trade_import', 'manufacturing', 'tech_software', 'logistics']
-        });
-      }
-      if (rate >= 22) {
-        events.push({
-          id: `real_rate_${Math.floor(rate)}`, type: 'monetary_tightening',
-          title: 'تقرير اقتصادي واقعي: تشديد نقدي وارتفاع الفائدة',
-          source: econData.confirmedIndicators.interestRateBase.source,
-          eventDate: econData.confirmedIndicators.interestRateBase.sourceDate,
-          summary: `ارتفاع تكلفة الاقتراض إلى ${rate.toFixed(1)}% سنوياً يضغط على التوسع الممول بالديون والقطاع العقاري.`,
-          affectedSectors: ['real_estate', 'manufacturing', 'trade_import']
-        });
-      }
-      econData.detectedRealEvents = events;
-      return econData;
-    }
-
-    async function fetchJsonWithTimeout(url, timeoutMs) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        const res = await fetch(url, { signal: controller.signal });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return await res.json();
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    async function syncNow(existingCache) {
-      const base = existingCache ? JSON.parse(JSON.stringify(existingCache)) : getDefaultBaseline();
-      const nowIso = new Date().toISOString();
-      base.lastAttemptAt = nowIso;
-
-      if (!navigator.onLine) {
-        base.lastSyncStatus = 'غير متصل بالإنترنت – تم الإبقاء على آخر بيانات محفوظة محلياً';
-        return { ok: false, offline: true, data: rebuildDerivedAnalysis(base) };
-      }
-
-      let updatedCount = 0;
-      const errors = [];
-
-      try {
-        const fxData = await fetchJsonWithTimeout('https://open.er-api.com/v6/latest/USD', 6000);
-        if (fxData && fxData.result === 'success' && fxData.rates && typeof fxData.rates.EGP === 'number' && fxData.rates.EGP > 5) {
-          base.confirmedIndicators.fxUsdEgp = {
-            label: 'سعر صرف الدولار مقابل الجنيه (USD/EGP)',
-            value: Number(fxData.rates.EGP.toFixed(2)), unit: 'ج.م',
-            source: 'Open Exchange Rates Public Feed (بيانات صرف رسمية مجمعة)',
-            sourceDate: fxData.time_last_update_utc ? new Date(fxData.time_last_update_utc).toLocaleDateString('ar-EG') : nowIso,
-            fetchedAt: nowIso, reliability: 'عالية (محدّثة من مصدر صرف مباشر)', category: 'real_confirmed'
-          };
-          updatedCount++;
-        }
-      } catch (err) { errors.push('تعذر جلب سعر الصرف'); }
-
-      try {
-        const wbEg = await fetchJsonWithTimeout('https://api.worldbank.org/v2/country/EGY/indicator/FP.CPI.TOTL.ZG?format=json&per_page=5', 6500);
-        if (Array.isArray(wbEg) && Array.isArray(wbEg[1])) {
-          const validRow = wbEg[1].find((r) => typeof r.value === 'number');
-          if (validRow) {
-            base.confirmedIndicators.inflationEgypt = {
-              label: 'معدل التضخم السنوي في مصر (CPI)',
-              value: Number(validRow.value.toFixed(2)), unit: '%',
-              source: 'البنك الدولي (World Bank API – FP.CPI.TOTL.ZG)',
-              sourceDate: `بيانات سنة ${validRow.date}`,
-              fetchedAt: nowIso, reliability: 'عالية (بيانات رسمية للبنك الدولي – سنوية)', category: 'real_confirmed'
-            };
-            updatedCount++;
-          }
-        }
-      } catch (err) { errors.push('تعذر جلب تضخم مصر من البنك الدولي'); }
-
-      try {
-        const wbUs = await fetchJsonWithTimeout('https://api.worldbank.org/v2/country/USA/indicator/FP.CPI.TOTL.ZG?format=json&per_page=5', 6500);
-        if (Array.isArray(wbUs) && Array.isArray(wbUs[1])) {
-          const validRow = wbUs[1].find((r) => typeof r.value === 'number');
-          if (validRow) {
-            base.confirmedIndicators.inflationGlobal = {
-              label: 'معدل التضخم السنوي في الولايات المتحدة (مؤشر عالمي)',
-              value: Number(validRow.value.toFixed(2)), unit: '%',
-              source: 'البنك الدولي (World Bank API – USA CPI)',
-              sourceDate: `بيانات سنة ${validRow.date}`,
-              fetchedAt: nowIso, reliability: 'عالية (بيانات رسمية للبنك الدولي)', category: 'real_confirmed'
-            };
-            updatedCount++;
-          }
-        }
-      } catch (err) { errors.push('تعذر جلب التضخم العالمي'); }
-
-      if (updatedCount > 0) {
-        base.isLiveSynced = true;
-        base.lastSuccessAt = nowIso;
-        base.lastSyncStatus = `تم التحديث بنجاح (${updatedCount} مصادر مؤكدة)${errors.length ? ' – ملاحظات: ' + errors.join('، ') : ''}`;
-        const infVal = base.confirmedIndicators.inflationEgypt.value;
-        base.confirmedIndicators.interestRateBase = {
-          label: 'معدل الفائدة الإقراضي المرجعي',
-          value: Number(Math.max(8, Math.min(35, infVal * 0.85)).toFixed(1)), unit: '% سنوياً',
-          source: 'مشتق مرجعياً وفق السياسة النقدية ومعدل التضخم',
-          sourceDate: new Date().toLocaleDateString('ar-EG'),
-          fetchedAt: nowIso, reliability: 'متوسطة (استدلال مرجعي غير مباشر)', category: 'analytical_estimate'
-        };
-      } else {
-        base.lastSyncStatus = 'فشل الوصول للمصادر الخارجية – تم الاحتفاظ بآخر نسخة موثوقة محفوظة';
-      }
-
-      rebuildDerivedAnalysis(base);
-      return { ok: updatedCount > 0, offline: false, data: base };
-    }
-
-    function computeMacroModifiers(econData, sectorConfig, meta) {
-      const inf = econData.confirmedIndicators.inflationEgypt.value;
-      const fx = econData.confirmedIndicators.fxUsdEgp.value;
-      const rate = econData.confirmedIndicators.interestRateBase.value;
-      const energy = econData.confirmedIndicators.energyIndex.value;
-      const loc = global.BizSim.Sectors.LOCATIONS[meta.location] || global.BizSim.Sectors.LOCATIONS.egypt_cairo;
-
-      const infDelta = (inf - 15) / 100;
-      const inflationCostFactor = 1 + Math.max(-0.15, infDelta * 0.45);
-      const purchasingPowerFactor = 1 - Math.max(-0.1, infDelta * 0.35 * (sectorConfig.demandElasticity / 1.4));
-
-      const fxDelta = (fx - 45) / 45;
-      const fxImportCostFactor = 1 + fxDelta * sectorConfig.importDependency * 0.85;
-      const fxExportBoost = 1 + fxDelta * (loc.exportShare || 0.05) * 0.50;
-
-      const energyDelta = (energy - 100) / 100;
-      const energyCostFactor = 1 + energyDelta * sectorConfig.energySensitivity * 0.65;
-
-      const variableCostMultiplier = Number((inflationCostFactor * fxImportCostFactor).toFixed(4));
-      const fixedCostMultiplier = Number((inflationCostFactor * energyCostFactor).toFixed(4));
-      const demandMultiplier = Number(Math.max(0.55, Math.min(1.45, purchasingPowerFactor * fxExportBoost)).toFixed(4));
-      const loanRateAnnual = Number((rate / 100).toFixed(4));
-
-      const explanations = [
-        `تضخم (${inf.toFixed(1)}%): عامل التكلفة ${inflationCostFactor.toFixed(2)}×، وعامل القوة الشرائية ${purchasingPowerFactor.toFixed(2)}×`,
-        `سعر الصرف (${fx.toFixed(2)}): أثر الاستيراد (حساسية ${(sectorConfig.importDependency * 100).toFixed(0)}%) = ${fxImportCostFactor.toFixed(2)}×، ودعم التصدير = ${fxExportBoost.toFixed(2)}×`,
-        `الطاقة (${energy} نقطة): أثر التشغيل (حساسية ${(sectorConfig.energySensitivity * 100).toFixed(0)}%) = ${energyCostFactor.toFixed(2)}×`,
-        `تكلفة القروض الجديدة السنوية: ${(loanRateAnnual * 100).toFixed(1)}%`
-      ];
-
-      return { variableCostMultiplier, fixedCostMultiplier, demandMultiplier, loanRateAnnual, explanations };
-    }
-
-    function getDataAgeInfo(econData) {
-      if (!econData || !econData.lastSuccessAt) return { label: 'بيانات مرجعية غير محدثة', isStale: true, hoursOld: null };
-      const diffMs = Date.now() - new Date(econData.lastSuccessAt).getTime();
-      const hours = Math.floor(diffMs / (1000 * 60 * 60));
-      if (hours < 24) return { label: hours === 0 ? 'محدّثة الآن' : `محدّثة منذ ${hours} س`, isStale: false, hoursOld: hours };
-      return { label: `بيانات قديمة (${Math.floor(hours / 24)} يوم)`, isStale: true, hoursOld: hours };
-    }
-
-    global.BizSim = global.BizSim || {};
-    global.BizSim.EconSync = {
-      getDefaultBaseline: () => rebuildDerivedAnalysis(getDefaultBaseline()),
-      rebuildDerivedAnalysis, syncNow, computeMacroModifiers, getDataAgeInfo
-    };
-  })(window);
-  </script>
-
-  <!-- 4. محرك المحاكاة الاقتصادية والإدارية -->
-  <script>
-  (function (global) {
-    'use strict';
-
-    function uid(prefix) { return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`; }
-    function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
-    function clamp(val, min, max) { return Math.max(min, Math.min(max, val)); }
-
-    function verifyAccountingInvariant(state) {
-      const f = state.finance;
-      const assets = round2(f.cash + f.fixedAssets + f.inventoryValue + f.receivables + f.externalInvestmentsValue);
-      const liabPlusEq = round2(f.loans + f.accountsPayable + f.taxPayable + f.equityCapital + f.retainedEarnings);
-      const diff = round2(assets - liabPlusEq);
-      return { balanced: Math.abs(diff) < 1.0, diff, assets, liabilitiesPlusEquity: liabPlusEq };
-    }
-
-    function generateCandidates(sectorConfig, count) {
-      const firstNames = ['أحمد', 'سارة', 'محمود', 'نور', 'خالد', 'مريم', 'عمر', 'ياسمين', 'طارق', 'دينا'];
-      const lastNames = ['حسن', 'إبراهيم', 'منصور', 'سالم', 'عبدالله', 'الشريف', 'عثمان', 'فؤاد'];
-      const depts = [
-        { id: 'operations', name: 'العمليات والإنتاج' },
-        { id: 'sales', name: 'المبيعات والتسويق' },
-        { id: 'rd', name: 'التطوير والجودة' }
-      ];
-      const list = [];
-      for (let i = 0; i < count; i++) {
-        const skill = Math.floor(45 + Math.random() * 48);
-        const exp = Math.floor(1 + (skill - 40) / 8);
-        const monthlySalary = Math.round((4500 + skill * 85) / 100) * 100;
-        const dept = depts[i % depts.length];
-        list.push({
-          id: uid('cand'),
-          name: `${firstNames[Math.floor(Math.random() * firstNames.length)]} ${lastNames[Math.floor(Math.random() * lastNames.length)]}`,
-          role: sectorConfig.initialStaffRole,
-          department: dept.id, departmentName: dept.name,
-          skill, experienceYears: exp, monthlySalary, morale: 80, fatigue: 10
-        });
-      }
-      return list;
-    }
-
-    function createCompetitors(sectorConfig, difficultyId) {
-      const diff = global.BizSim.Sectors.DIFFICULTIES[difficultyId];
-      return ['شركة الرواد', 'مجموعة القمة', 'شركة المستقبل'].map((name, idx) => ({
-        id: `comp_${idx + 1}`, name,
-        price: round2(sectorConfig.basePrice * (0.94 + idx * 0.07)),
-        quality: Math.round(58 + idx * 10 * diff.competitorAggression),
-        marketingPower: round2(0.85 + idx * 0.2),
-        marketShare: 26 - idx * 2,
-        aggression: diff.competitorAggression
-      }));
-    }
-
-    function createCompany(setup, econData) {
-      const Sectors = global.BizSim.Sectors;
-      const sectorConfig = Sectors.getSectorConfig(setup.sectorId, setup.customOverrides);
-      const capital = Math.max(50000, Number(setup.initialCapital) || sectorConfig.recommendedCapital);
-      const strat = Sectors.STRATEGIES[setup.strategy] || Sectors.STRATEGIES.balanced;
-      const cust = Sectors.CUSTOMER_TYPES[setup.customerType] || Sectors.CUSTOMER_TYPES.b2c_mass;
-      const initialPrice = round2(sectorConfig.basePrice * strat.priceOffset * cust.priceMult);
-
-      const staff = generateCandidates(sectorConfig, 2).map((c, idx) => Object.assign({}, c, {
-        id: uid('emp'),
-        department: idx === 0 ? 'operations' : 'sales',
-        departmentName: idx === 0 ? 'العمليات والإنتاج' : 'المبيعات والتسويق',
-        overtimeEnabled: false
-      }));
-
-      const initialInventoryPurchase = sectorConfig.usesPhysicalInventory ? round2(capital * 0.12) : 0;
-      const initialEquipmentPurchase = round2(capital * 0.15);
-      const initialCash = round2(capital - initialInventoryPurchase - initialEquipmentPurchase);
-
-      const state = {
-        id: uid('company'),
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        name: setup.name || 'شركتي الجديدة',
-        meta: {
-          sectorId: setup.sectorId,
-          location: setup.location || 'egypt_cairo',
-          customerType: setup.customerType || 'b2c_mass',
-          strategy: setup.strategy || 'balanced',
-          difficulty: setup.difficulty || 'realistic',
-          customOverrides: setup.customOverrides || null
-        },
-        sector: sectorConfig,
-        time: { day: 1, month: 1, totalDays: 1, hoursPerDay: 8.0, hoursLeft: 8.0, actionsToday: [] },
-        finance: {
-          cash: initialCash, fixedAssets: initialEquipmentPurchase,
-          inventoryValue: initialInventoryPurchase, receivables: 0, externalInvestmentsValue: 0,
-          loans: 0,
-          loanInterestAnnual: econData ? econData.confirmedIndicators.interestRateBase.value / 100 : 0.24,
-          accountsPayable: 0, taxPayable: 0, equityCapital: capital, retainedEarnings: 0, taxRate: 0.225,
-          monthRevenue: 0, monthVariableCost: 0, monthFixedCost: 0, monthMarketingCost: 0,
-          monthInterestExpense: 0, monthDepreciation: 0, monthOtherLoss: 0, monthInvestmentGain: 0,
-          consecutiveDistressDays: 0
-        },
-        operations: {
-          unitPrice: initialPrice, dailyMarketingBudget: round2(capital * 0.0015),
-          qualityScore: 60, reputation: 60, capacityMultiplier: 1.0, efficiencyBonus: 0,
-          branchesCount: 1, rdLevel: 1, marketShare: 18, customerSatisfaction: 72
-        },
-        hr: { staff, candidates: generateCandidates(sectorConfig, 4), lastTrainingDay: 0 },
-        market: {
-          competitors: createCompetitors(sectorConfig, setup.difficulty || 'realistic'),
-          seasonMultiplier: 1.0, seasonLabel: 'موسم اعتيادي'
-        },
-        orders: [], inbox: [], investments: { externalPortfolio: [] },
-        processedEconEvents: [], history: [], monthlyReports: [],
-        activityLog: [
-          `تم تأسيس "${setup.name}" في نشاط "${sectorConfig.name}" برأس مال ${capital.toLocaleString('ar-EG')}.`,
-          `تم تجهيز أصول أولية بقيمة ${initialEquipmentPurchase.toLocaleString('ar-EG')} وتوظيف ${staff.length} موظفين.`
-        ],
-        evaluation: { financial: 65, timeManagement: 70, decisionMaking: 65, hr: 70, planning: 65, riskManagement: 70, sustainability: 68, overall: 68 },
-        stats: { ordersCompleted: 0, ordersLate: 0, decisionsMade: 0, decisionsIgnored: 0, delegationsUsed: 0 },
-        status: 'active', bankruptReason: null
-      };
-
-      state.orders.push(createClientOrder(state));
-      state.inbox.push(createInitialWelcomeMemo(state));
-      if (econData) checkAndAttachRealEconMemo(state, econData);
-      return state;
-    }
-
-    function createClientOrder(state) {
-      const qty = Math.max(2, Math.round(state.sector.baseDailyDemand * (0.8 + Math.random() * 1.1)));
-      const offerPrice = round2(state.operations.unitPrice * (0.95 + Math.random() * 0.15));
-      const deadlineDays = 2 + Math.floor(Math.random() * 3);
-      return {
-        id: uid('ord'),
-        clientName: ['شركة النيل التجارية', 'مجموعة الأمل', 'عميل مؤسسي خاص', 'تعاقد توريد مباشر'][Math.floor(Math.random() * 4)],
-        units: qty, unitPrice: offerPrice, totalValue: round2(qty * offerPrice),
-        deadlineTotalDay: state.time.totalDays + deadlineDays, daysRemaining: deadlineDays,
-        penaltyFee: round2(qty * offerPrice * 0.15), progress: 0
-      };
-    }
-
-    function createInitialWelcomeMemo(state) {
-      return {
-        id: uid('memo'), day: state.time.totalDays, category: 'simulated_event',
-        sender: 'مدير العمليات', title: 'خطة التشغيل للأسبوع الأول وتجهيز الموردين',
-        body: 'مع بدء العمل الفعلي، يعرض أحد الموردين اتفاقية توريد ثابتة لمدة شهر مقابل دفعة مقدمة صغيرة، أو يمكننا الشراء بالأسعار الفورية المتغيرة.',
-        urgency: 'normal', timeCost: 1.0, resolved: false, chosenText: null,
-        options: [
-          { label: 'توقيع عقد توريد ثابت (يخفض تقلب التكلفة 8% بتكلفة فورية 6,000)', risk: 'مخاطرة منخفضة – يستهلك سيولة فورية لكنه يحمي الهامش.', effect: 'lock_supplier' },
-          { label: 'الشراء الفوري من السوق المفتوح (لا تكلفة مقدمة)', risk: 'مخاطرة متوسطة – تتأثر فوراً بأي موجة تضخم أو سعر صرف.', effect: 'spot_market' }
-        ]
-      };
-    }
-
-    function checkAndAttachRealEconMemo(state, econData) {
-      if (!econData || !Array.isArray(econData.detectedRealEvents)) return;
-      econData.detectedRealEvents.forEach((ev) => {
-        if (state.processedEconEvents.includes(ev.id)) return;
-        state.processedEconEvents.push(ev.id);
-        const isDirectlyAffected = ev.affectedSectors.includes(state.meta.sectorId);
-        const impactText = isDirectlyAffected
-          ? 'نشاط شركتك ضمن القطاعات الأكثر حساسية لهذا المتغير.'
-          : 'تأثيره على قطاعك غير مباشر عبر القوة الشرائية العامة وتكلفة التمويل.';
-
-        state.inbox.unshift({
-          id: uid('econ_memo'), day: state.time.totalDays, category: 'real_world_report',
-          sender: 'وحدة الرصد الاقتصادي الحقيقي', title: ev.title,
-          body: `${ev.summary} | المصدر: ${ev.source} (${ev.eventDate}). ${impactText}`,
-          urgency: isDirectlyAffected ? 'high' : 'normal',
-          timeCost: 1.0, resolved: false, chosenText: null,
-          options: [
-            { label: 'مراجعة الأسعار وتقليص المصروفات غير الضرورية فوراً (+3% سعر، -10% تسويق)', risk: 'يضغط قليلاً على المبيعات لكنه يحمي السيولة والهامش.', effect: 'econ_defensive' },
-            { label: 'استغلال الموقف لزيادة الحصة السوقية وتثبيت السعر (+15% تسويق)', risk: 'يرفع التكاليف في المدى القصير مقابل كسب عملاء من المنافسين.', effect: 'econ_offensive' },
-            { label: 'الإبقاء على الخطة الحالية ومراقبة المؤشرات', risk: 'لا يستهلك وقتاً أو سيولة إضافية لكنه يعرض الهامش للتغير.', effect: 'econ_hold' }
-          ]
-        });
-      });
-    }
-
-    function addLog(state, text) {
-      state.activityLog.unshift(`[ش${state.time.month}-ي${state.time.day}] ${text}`);
-      if (state.activityLog.length > 60) state.activityLog.length = 60;
-    }
-
-    function spendCashSafe(state, amount, expenseBucketField) {
-      const val = round2(Math.max(0, amount));
-      if (val === 0) return;
-      const f = state.finance;
-      if (f.cash >= val) f.cash = round2(f.cash - val);
-      else {
-        const unpaid = round2(val - f.cash);
-        f.cash = 0;
-        f.accountsPayable = round2(f.accountsPayable + unpaid);
-      }
-      f.retainedEarnings = round2(f.retainedEarnings - val);
-      if (expenseBucketField && typeof f[expenseBucketField] === 'number') {
-        f[expenseBucketField] = round2(f[expenseBucketField] + val);
-      }
-    }
-
-    function earnRevenueSafe(state, totalAmount, creditRatio) {
-      const total = round2(Math.max(0, totalAmount));
-      if (total === 0) return;
-      const f = state.finance;
-      const creditPart = round2(total * clamp(creditRatio || 0, 0, 0.8));
-      const cashPart = round2(total - creditPart);
-      f.cash = round2(f.cash + cashPart);
-      f.receivables = round2(f.receivables + creditPart);
-      f.retainedEarnings = round2(f.retainedEarnings + total);
-      f.monthRevenue = round2(f.monthRevenue + total);
-    }
-
-    function performAction(state, actionType, payload) {
-      if (state.status !== 'active') return { ok: false, message: 'الشركة متوقفة عن النشاط.' };
-      const t = state.time;
-      function consumeHours(hrs) {
-        if (t.hoursLeft < hrs) return false;
-        t.hoursLeft = round2(t.hoursLeft - hrs);
-        return true;
-      }
-
-      switch (actionType) {
-        case 'work_on_order': {
-          const order = state.orders.find((o) => o.id === payload.orderId);
-          if (!order) return { ok: false, message: 'الطلب غير موجود.' };
-          const hrs = payload.delegate ? 0.5 : 2.0;
-          if (!consumeHours(hrs)) return { ok: false, message: `لا توجد ساعات كافية (تحتاج ${hrs} ساعة).` };
-          const staffAvgSkill = state.hr.staff.length ? state.hr.staff.reduce((s, e) => s + e.skill, 0) / state.hr.staff.length : 40;
-          const gain = payload.delegate ? Math.round(35 + staffAvgSkill * 0.45) : 60;
-          if (payload.delegate) state.stats.delegationsUsed++;
-          order.progress = Math.min(100, order.progress + gain);
-
-          if (order.progress >= 100) {
-            const cust = global.BizSim.Sectors.CUSTOMER_TYPES[state.meta.customerType];
-            const cogs = round2(order.totalValue * state.sector.variableCostRatio * 0.9);
-            earnRevenueSafe(state, order.totalValue, cust ? cust.creditShare : 0.25);
-            if (state.finance.inventoryValue >= cogs) {
-              state.finance.inventoryValue = round2(state.finance.inventoryValue - cogs);
-              state.finance.retainedEarnings = round2(state.finance.retainedEarnings - cogs);
-              state.finance.monthVariableCost = round2(state.finance.monthVariableCost + cogs);
-            } else {
-              spendCashSafe(state, cogs, 'monthVariableCost');
-            }
-            state.orders = state.orders.filter((o) => o.id !== order.id);
-            state.stats.ordersCompleted++;
-            state.operations.reputation = clamp(state.operations.reputation + 2, 0, 100);
-            addLog(state, `تم تسليم طلب "${order.clientName}" بقيمة ${order.totalValue.toLocaleString('ar-EG')} في الموعد.`);
-            return { ok: true, message: `تم إنجاز وتسليم الطلب بنجاح (+${order.totalValue.toLocaleString('ar-EG')}).` };
-          }
-          addLog(state, `تقدم العمل على طلب "${order.clientName}" إلى ${order.progress}%.`);
-          return { ok: true, message: `ارتفعت نسبة إنجاز الطلب إلى ${order.progress}%.` };
-        }
-        case 'team_meeting': {
-          if (!consumeHours(1.5)) return { ok: false, message: 'تحتاج 1.5 ساعة لعقد اجتماع الفريق.' };
-          state.hr.staff.forEach((e) => { e.morale = clamp(e.morale + 5, 0, 100); e.fatigue = clamp(e.fatigue - 3, 0, 100); });
-          addLog(state, 'عقدت اجتماع تنسيق مع الفريق، ارتفع الرضا الوظيفي وتنظمت المهام.');
-          return { ok: true, message: 'تم عقد الاجتماع وتحسّن انسجام الفريق.' };
-        }
-        case 'collect_receivables': {
-          if (state.finance.receivables <= 10) return { ok: false, message: 'لا توجد مستحقات لدى العملاء للتحصيل.' };
-          if (!consumeHours(1.5)) return { ok: false, message: 'تحتاج 1.5 ساعة لمتابعة التحصيل.' };
-          const collected = round2(state.finance.receivables * 0.75);
-          state.finance.receivables = round2(state.finance.receivables - collected);
-          state.finance.cash = round2(state.finance.cash + collected);
-          addLog(state, `تم تحصيل ${collected.toLocaleString('ar-EG')} من مستحقات العملاء.`);
-          return { ok: true, message: `تم تحصيل ${collected.toLocaleString('ar-EG')} نقداً.` };
-        }
-        case 'buy_inventory': {
-          const amount = Number(payload.amount) || 25000;
-          if (state.finance.cash < amount) return { ok: false, message: 'السيولة النقدية لا تكفي لشراء هذا المخزون.' };
-          if (!consumeHours(1.0)) return { ok: false, message: 'تحتاج ساعة واحدة لإتمام التوريد.' };
-          state.finance.cash = round2(state.finance.cash - amount);
-          state.finance.inventoryValue = round2(state.finance.inventoryValue + amount);
-          addLog(state, `تم شراء مخزون ومواد خام بقيمة ${amount.toLocaleString('ar-EG')}.`);
-          return { ok: true, message: `تم تعزيز المخزون بقيمة ${amount.toLocaleString('ar-EG')}.` };
-        }
-        case 'pay_payables': {
-          if (state.finance.accountsPayable <= 0) return { ok: false, message: 'لا توجد التزامات متأخرة.' };
-          const payAmt = Math.min(state.finance.cash, state.finance.accountsPayable);
-          if (payAmt <= 0) return { ok: false, message: 'لا توجد سيولة نقدية كافية حالياً.' };
-          state.finance.cash = round2(state.finance.cash - payAmt);
-          state.finance.accountsPayable = round2(state.finance.accountsPayable - payAmt);
-          addLog(state, `تم سداد ${payAmt.toLocaleString('ar-EG')} من المستحقات المتأخرة.`);
-          return { ok: true, message: `تم سداد ${payAmt.toLocaleString('ar-EG')} من الالتزامات.` };
-        }
-        case 'hire_candidate': {
-          const cand = state.hr.candidates.find((c) => c.id === payload.candidateId);
-          if (!cand) return { ok: false, message: 'المرشح غير متاح.' };
-          if (!consumeHours(1.5)) return { ok: false, message: 'تحتاج 1.5 ساعة لإجراء المقابلة والتعيين.' };
-          const onboardingCost = round2(cand.monthlySalary * 0.25);
-          if (state.finance.cash < onboardingCost) return { ok: false, message: `تحتاج ${onboardingCost} نقداً لتكاليف التعيين.` };
-          spendCashSafe(state, onboardingCost, 'monthFixedCost');
-          const newEmp = Object.assign({}, cand, { id: uid('emp'), overtimeEnabled: false });
-          state.hr.staff.push(newEmp);
-          state.hr.candidates = state.hr.candidates.filter((c) => c.id !== cand.id);
-          addLog(state, `تم تعيين ${newEmp.name} في قسم ${newEmp.departmentName} براتب شهري ${newEmp.monthlySalary}.`);
-          return { ok: true, message: `انضم ${newEmp.name} إلى الفريق.` };
-        }
-        case 'refresh_candidates': {
-          if (!consumeHours(1.0)) return { ok: false, message: 'تحتاج ساعة واحدة للبحث عن مرشحين.' };
-          state.hr.candidates = generateCandidates(state.sector, 4);
-          return { ok: true, message: 'تم تحديث قائمة المرشحين المتاحين.' };
-        }
-        case 'train_employee': {
-          const emp = state.hr.staff.find((e) => e.id === payload.empId);
-          if (!emp) return { ok: false, message: 'الموظف غير موجود.' };
-          const cost = 3500;
-          if (state.finance.cash < cost) return { ok: false, message: `التدريب يكلف ${cost} نقداً.` };
-          if (!consumeHours(1.0)) return { ok: false, message: 'تحتاج ساعة لتنسيق التدريب.' };
-          spendCashSafe(state, cost, 'monthFixedCost');
-          emp.skill = clamp(emp.skill + 8, 0, 100);
-          emp.morale = clamp(emp.morale + 6, 0, 100);
-          addLog(state, `تم تدريب ${emp.name} (المهارة الآن ${emp.skill}%).`);
-          return { ok: true, message: `ارتفعت مهارة ${emp.name} إلى ${emp.skill}%.` };
-        }
-        case 'fire_employee': {
-          if (state.hr.staff.length <= 1) return { ok: false, message: 'لا يمكن تسريح آخر موظف قبل إغلاق العمليات.' };
-          const emp = state.hr.staff.find((e) => e.id === payload.empId);
-          if (!emp) return { ok: false, message: 'الموظف غير موجود.' };
-          if (!consumeHours(1.0)) return { ok: false, message: 'تحتاج ساعة لإنهاء إجراءات الفصل.' };
-          const severance = round2(emp.monthlySalary * 0.5);
-          spendCashSafe(state, severance, 'monthFixedCost');
-          state.hr.staff = state.hr.staff.filter((e) => e.id !== emp.id);
-          state.hr.staff.forEach((e) => { e.morale = clamp(e.morale - 12, 0, 100); });
-          addLog(state, `تم تسريح ${emp.name} مع صرف تعويض ${severance}، وانخفضت معنويات الفريق.`);
-          return { ok: true, message: `تم إنهاء خدمة ${emp.name}.` };
-        }
-        case 'change_dept': {
-          const emp = state.hr.staff.find((e) => e.id === payload.empId);
-          if (!emp) return { ok: false, message: 'الموظف غير موجود.' };
-          const map = { operations: 'العمليات والإنتاج', sales: 'المبيعات والتسويق', rd: 'التطوير والجودة' };
-          emp.department = payload.department;
-          emp.departmentName = map[payload.department] || 'العمليات والإنتاج';
-          return { ok: true, message: `تم نقل ${emp.name} إلى ${emp.departmentName}.` };
-        }
-        case 'toggle_overtime': {
-          const emp = state.hr.staff.find((e) => e.id === payload.empId);
-          if (!emp) return { ok: false, message: 'الموظف غير موجود.' };
-          emp.overtimeEnabled = !emp.overtimeEnabled;
-          return { ok: true, message: emp.overtimeEnabled ? `تم تفعيل ساعات إضافية لـ ${emp.name}` : `تم إيقاف العمل الإضافي لـ ${emp.name}` };
-        }
-        case 'set_pricing_marketing': {
-          state.operations.unitPrice = Math.max(10, round2(Number(payload.unitPrice)));
-          state.operations.dailyMarketingBudget = Math.max(0, round2(Number(payload.dailyMarketingBudget)));
-          addLog(state, `تعديل السعر إلى ${state.operations.unitPrice} وميزانية التسويق اليومية إلى ${state.operations.dailyMarketingBudget}.`);
-          return { ok: true, message: 'تم تحديث سياسة التسعير والتسويق.' };
-        }
-        case 'take_loan': {
-          const amount = Math.max(10000, Math.min(2000000, Number(payload.amount) || 0));
-          const maxAllowed = Math.max(50000, (state.finance.equityCapital + state.finance.retainedEarnings) * 1.5);
-          if (state.finance.loans + amount > maxAllowed) return { ok: false, message: 'رفض البنك الطلب: تجاوزت حد الائتمان المسموح نسبة لحقوق الملكية.' };
-          if (!consumeHours(1.5)) return { ok: false, message: 'تحتاج 1.5 ساعة لإنهاء ملف التمويل البنكي.' };
-          state.finance.cash = round2(state.finance.cash + amount);
-          state.finance.loans = round2(state.finance.loans + amount);
-          addLog(state, `تم الحصول على قرض بنكي بقيمة ${amount.toLocaleString('ar-EG')} بفائدة سنوية ${(state.finance.loanInterestAnnual * 100).toFixed(1)}%.`);
-          return { ok: true, message: `تم إيداع مبلغ القرض ${amount.toLocaleString('ar-EG')} في الخزينة.` };
-        }
-        case 'repay_loan': {
-          const amount = Math.min(state.finance.loans, Number(payload.amount) || 0);
-          if (amount <= 0) return { ok: false, message: 'لا يوجد رصيد قروض للسداد.' };
-          if (state.finance.cash < amount) return { ok: false, message: 'النقدية غير كافية لسداد هذا المبلغ.' };
-          state.finance.cash = round2(state.finance.cash - amount);
-          state.finance.loans = round2(state.finance.loans - amount);
-          addLog(state, `تم سداد ${amount.toLocaleString('ar-EG')} من أصل القروض.`);
-          return { ok: true, message: `تم سداد ${amount.toLocaleString('ar-EG')} من الديون.` };
-        }
-        case 'buy_equipment': {
-          const cost = 45000;
-          if (state.finance.cash < cost) return { ok: false, message: `تحتاج ${cost.toLocaleString('ar-EG')} نقداً لشراء المعدات.` };
-          if (!consumeHours(2.0)) return { ok: false, message: 'تحتاج ساعتين لاعتماد وشراء المعدات.' };
-          state.finance.cash = round2(state.finance.cash - cost);
-          state.finance.fixedAssets = round2(state.finance.fixedAssets + cost);
-          state.operations.capacityMultiplier = round2(state.operations.capacityMultiplier + 0.25);
-          state.operations.efficiencyBonus = round2(state.operations.efficiencyBonus + 0.03);
-          addLog(state, 'شراء معدات جديدة: ارتفعت الطاقة الإنتاجية 25% وتحسنت الكفاءة.');
-          return { ok: true, message: 'تمت إضافة المعدات إلى الأصول الثابتة.' };
-        }
-        case 'invest_rd': {
-          const cost = 30000;
-          if (state.finance.cash < cost) return { ok: false, message: `تحتاج ${cost.toLocaleString('ar-EG')} لتمويل البحث والتطوير.` };
-          if (!consumeHours(2.0)) return { ok: false, message: 'تحتاج ساعتين لمراجعة خطة البحث والتطوير.' };
-          spendCashSafe(state, cost, 'monthFixedCost');
-          state.operations.rdLevel++;
-          state.operations.qualityScore = clamp(state.operations.qualityScore + 7, 0, 100);
-          addLog(state, `استثمار في البحث والتطوير: ارتفع مستوى الجودة إلى ${state.operations.qualityScore}%.`);
-          return { ok: true, message: 'نجح مشروع التحسين وارتفعت جودة المنتج.' };
-        }
-        case 'open_branch': {
-          const cost = 150000;
-          if (state.finance.cash < cost) return { ok: false, message: `افتتاح فرع جديد يتطلب ${cost.toLocaleString('ar-EG')} نقداً.` };
-          if (!consumeHours(3.0)) return { ok: false, message: 'تحتاج 3 ساعات للتخطيط لافتتاح الفرع.' };
-          state.finance.cash = round2(state.finance.cash - cost);
-          state.finance.fixedAssets = round2(state.finance.fixedAssets + cost);
-          state.operations.branchesCount++;
-          state.operations.capacityMultiplier = round2(state.operations.capacityMultiplier + 0.45);
-          addLog(state, `افتتاح الفرع رقم ${state.operations.branchesCount}! توسعت القدرة الاستيعابية وزادت التكاليف الثابتة.`);
-          return { ok: true, message: `تم افتتاح الفرع رقم ${state.operations.branchesCount}.` };
-        }
-        case 'external_invest': {
-          const amount = Number(payload.amount) || 40000;
-          if (state.finance.cash < amount) return { ok: false, message: 'السيولة النقدية لا تكفي لهذا الاستثمار.' };
-          if (!consumeHours(1.5)) return { ok: false, message: 'تحتاج 1.5 ساعة لدراسة الفرصة الاستثمارية.' };
-          state.finance.cash = round2(state.finance.cash - amount);
-          state.finance.externalInvestmentsValue = round2(state.finance.externalInvestmentsValue + amount);
-          state.investments.externalPortfolio.push({
-            id: uid('ext'), name: payload.name || 'حصة في شركة ناشئة / أصل مالي',
-            principal: amount, currentValue: amount, riskLevel: payload.riskLevel || 'medium',
-            expectedDailyMean: payload.riskLevel === 'high' ? 0.0018 : payload.riskLevel === 'low' ? 0.0006 : 0.0011,
-            volatility: payload.riskLevel === 'high' ? 0.025 : payload.riskLevel === 'low' ? 0.003 : 0.012
-          });
-          addLog(state, `استثمار خارجي بقيمة ${amount.toLocaleString('ar-EG')} في "${payload.name}".`);
-          return { ok: true, message: 'تم تنفيذ الاستثمار الخارجي (العوائد غير مضمونة).' };
-        }
-        case 'liquidate_external_invest': {
-          const inv = state.investments.externalPortfolio.find((x) => x.id === payload.invId);
-          if (!inv) return { ok: false, message: 'الاستثمار غير موجود.' };
-          state.finance.cash = round2(state.finance.cash + inv.currentValue);
-          state.finance.externalInvestmentsValue = round2(Math.max(0, state.finance.externalInvestmentsValue - inv.currentValue));
-          state.investments.externalPortfolio = state.investments.externalPortfolio.filter((x) => x.id !== inv.id);
-          addLog(state, `تسييل استثمار "${inv.name}" واسترداد ${inv.currentValue.toLocaleString('ar-EG')} نقداً.`);
-          return { ok: true, message: `تم تسييل الأصل وإيداع ${inv.currentValue.toLocaleString('ar-EG')}.` };
-        }
-        default: return { ok: false, message: 'إجراء غير معروف.' };
-      }
-    }
-
-    function resolveDecision(state, memoId, optionIndex) {
-      const memo = state.inbox.find((m) => m.id === memoId);
-      if (!memo || memo.resolved) return { ok: false, message: 'هذه الرسالة حُسمت بالفعل.' };
-      const opt = memo.options[optionIndex];
-      if (!opt) return { ok: false, message: 'خيار غير صالح.' };
-
-      const timeNeeded = memo.timeCost || 1.0;
-      if (state.time.hoursLeft < timeNeeded) return { ok: false, message: `لا توجد ساعات كافية اليوم (يتطلب القرار ${timeNeeded} ساعة).` };
-
-      if (opt.effect === 'buy_machine_memo' && state.finance.cash < 40000) {
-        return { ok: false, message: 'السيولة النقدية لا تكفي لشراء الآلة (40,000).' };
-      }
-
-      state.time.hoursLeft = round2(state.time.hoursLeft - timeNeeded);
-      memo.resolved = true;
-      memo.chosenText = opt.label;
-      state.stats.decisionsMade++;
-
-      switch (opt.effect) {
-        case 'lock_supplier':
-          spendCashSafe(state, 6000, 'monthFixedCost');
-          state.operations.efficiencyBonus = round2(state.operations.efficiencyBonus + 0.06);
-          break;
-        case 'econ_defensive':
-          state.operations.unitPrice = round2(state.operations.unitPrice * 1.03);
-          state.operations.dailyMarketingBudget = round2(state.operations.dailyMarketingBudget * 0.90);
-          break;
-        case 'econ_offensive':
-          state.operations.dailyMarketingBudget = round2(state.operations.dailyMarketingBudget * 1.15);
-          state.operations.reputation = clamp(state.operations.reputation + 2, 0, 100);
-          break;
-        case 'approve_raise':
-          state.hr.staff.forEach((e) => { e.monthlySalary = Math.round(e.monthlySalary * 1.10); e.morale = clamp(e.morale + 10, 0, 100); });
-          break;
-        case 'reject_raise':
-          state.hr.staff.forEach((e) => { e.morale = clamp(e.morale - 12, 0, 100); });
-          break;
-        case 'buy_machine_memo':
-          state.finance.cash = round2(state.finance.cash - 40000);
-          state.finance.fixedAssets = round2(state.finance.fixedAssets + 40000);
-          state.operations.capacityMultiplier = round2(state.operations.capacityMultiplier + 0.22);
-          break;
-        case 'accept_big_contract': {
-          const units = Math.round(state.sector.baseDailyDemand * 2.5);
-          const unitPrice = round2(state.operations.unitPrice * 1.08);
-          state.orders.push({
-            id: uid('ord'), clientName: 'عميل استراتيجي (عقد خاص)', units, unitPrice,
-            totalValue: round2(units * unitPrice), deadlineTotalDay: state.time.totalDays + 3,
-            daysRemaining: 3, penaltyFee: 12000, progress: 0
-          });
-          break;
-        }
-        case 'match_competitor_price':
-          state.operations.unitPrice = round2(state.operations.unitPrice * 0.92);
-          break;
-        case 'boost_quality_ad':
-          spendCashSafe(state, 8000, 'monthMarketingCost');
-          state.operations.reputation = clamp(state.operations.reputation + 5, 0, 100);
-          break;
-        default: break;
-      }
-
-      addLog(state, `قرار إداري في "${memo.title}": ${opt.label}`);
-      return { ok: true, message: 'تم تنفيذ قرارك وتسجيل نتائجه.' };
-    }
-
-    function maybeGenerateDailyDecision(state, diff) {
-      if (state.inbox.filter((m) => !m.resolved).length >= 5) return;
-      if (Math.random() > 0.35 * diff.crisisFreq) return;
-      const templates = [
-        {
-          sender: 'مدير الموارد البشرية', title: 'طلب زيادة رواتب من الفريق الأساسي',
-          body: 'يطلب بعض الموظفين زيادة بنسبة 10% لمواكبة تكاليف المعيشة، مع تحذير من تراجع الحماس إذا رُفض الطلب.', urgency: 'normal',
-          options: [
-            { label: 'الموافقة على زيادة 10% في الرواتب', risk: 'يرفع المصروفات الثابتة، لكنه يرفع الرضا الوظيفي والإنتاجية.', effect: 'approve_raise' },
-            { label: 'رفض الزيادة وتأجيل المراجعة لنهاية الربع', risk: 'يوفر التكاليف، لكنه يخفض معنويات الفريق.', effect: 'reject_raise' }
-          ]
-        },
-        {
-          sender: 'مدير الإنتاج', title: 'عرض شراء آلة/تجهيز إضافي بخصم مؤقت',
-          body: 'يتوفر تجهيز جديد بسعر 40,000 يرفع الطاقة الإنتاجية بنسبة 22%.', urgency: 'normal',
-          options: [
-            { label: 'شراء التجهيز نقداً (40,000)', risk: 'يقلص السيولة الحالية مقابل نمو القدرة التشغيلية.', effect: 'buy_machine_memo' },
-            { label: 'تأجيل الشراء للحفاظ على السيولة', risk: 'قد يحد من قدرتنا على تلبية الذروة الموسمية.', effect: 'econ_hold' }
-          ]
-        },
-        {
-          sender: 'إدارة المبيعات', title: 'عرض عقد عاجل من عميل كبير',
-          body: 'يرغب عميل رئيسي في توريد كمية كبيرة خلال 3 أيام بسعر مميز (+8%)، لكن التأخير يفرض غرامة 12,000.', urgency: 'high',
-          options: [
-            { label: 'قبول العقد وإضافته لجدول المهام العاجلة', risk: 'يتطلب تخصيص ساعات عمل يومية لإنجازه قبل الموعد.', effect: 'accept_big_contract' },
-            { label: 'الاعتذار عن العقد لتفادي الضغط والغرامات', risk: 'فرصة ضائعة لكنه يحمي جدول الوقت الحالي.', effect: 'econ_hold' }
-          ]
-        },
-        {
-          sender: 'مراقبة السوق', title: 'منافس رئيسي خفّض أسعاره لجذب العملاء',
-          body: 'أطلق أحد المنافسين حملة خصومات، مما يهدد حصتنا السوقية هذا الأسبوع.', urgency: 'high',
-          options: [
-            { label: 'خفض السعر بنسبة 8% للمنافسة المباشرة', risk: 'يحافظ على الحصة السوقية لكنه يقلص هامش الربح.', effect: 'match_competitor_price' },
-            { label: 'إطلاق حملة إبراز الجودة والخدمة (تكلفة 8,000)', risk: 'يحافظ على السعر ويرفع السمعة بتكلفة نقدية.', effect: 'boost_quality_ad' },
-            { label: 'تجاهل الحملة والتركيز على العملاء الحاليين', risk: 'قد نفقد جزءاً من الطلب لصالح المنافس.', effect: 'econ_hold' }
-          ]
-        }
-      ];
-      const pick = templates[Math.floor(Math.random() * templates.length)];
-      state.inbox.unshift(Object.assign({ id: uid('memo'), day: state.time.totalDays, category: 'simulated_event', timeCost: 1.0, resolved: false, chosenText: null }, pick));
-    }
-
-    function advanceDay(state, econData) {
-      if (state.status !== 'active') return state;
-      const Sectors = global.BizSim.Sectors;
-      const diff = Sectors.DIFFICULTIES[state.meta.difficulty] || Sectors.DIFFICULTIES.realistic;
-      const loc = Sectors.LOCATIONS[state.meta.location] || Sectors.LOCATIONS.egypt_cairo;
-      const cust = Sectors.CUSTOMER_TYPES[state.meta.customerType] || Sectors.CUSTOMER_TYPES.b2c_mass;
-      const econMods = econData
-        ? global.BizSim.EconSync.computeMacroModifiers(econData, state.sector, state.meta)
-        : { variableCostMultiplier: 1, fixedCostMultiplier: 1, demandMultiplier: 1, loanRateAnnual: 0.24 };
-
-      state.finance.loanInterestAnnual = econMods.loanRateAnnual;
-
-      state.orders.forEach((o) => { o.daysRemaining--; });
-      const overdue = state.orders.filter((o) => o.daysRemaining < 0);
-      overdue.forEach((o) => {
-        spendCashSafe(state, o.penaltyFee, 'monthOtherLoss');
-        state.operations.reputation = clamp(state.operations.reputation - 5, 0, 100);
-        state.operations.customerSatisfaction = clamp(state.operations.customerSatisfaction - 7, 0, 100);
-        state.stats.ordersLate++;
-        addLog(state, `تأخر تسليم طلب "${o.clientName}"! فُرضت غرامة ${o.penaltyFee.toLocaleString('ar-EG')} وتضررت السمعة.`);
-      });
-      state.orders = state.orders.filter((o) => o.daysRemaining >= 0);
-
-      let opsCapacity = 0, salesBoost = 0, rdBoost = 0;
-      state.hr.staff.forEach((emp) => {
-        const fatiguePenalty = emp.fatigue > 70 ? 0.65 : emp.fatigue > 45 ? 0.85 : 1.0;
-        const moraleFactor = 0.6 + (emp.morale / 100) * 0.5;
-        const overtimeMult = emp.overtimeEnabled ? 1.22 : 1.0;
-        const prod = (emp.skill / 100) * fatiguePenalty * moraleFactor * overtimeMult;
-
-        if (emp.department === 'operations') opsCapacity += prod * 8.5;
-        else if (emp.department === 'sales') salesBoost += prod * 0.14;
-        else if (emp.department === 'rd') rdBoost += prod * 0.08;
-
-        emp.fatigue = clamp(emp.fatigue + (emp.overtimeEnabled ? 9 : 2) - 4, 0, 100);
-        if (emp.overtimeEnabled) emp.morale = clamp(emp.morale - 2, 0, 100);
-        else emp.morale = clamp(emp.morale + 0.3, 0, 100);
-      });
-
-      if (rdBoost > 0) state.operations.qualityScore = clamp(round2(state.operations.qualityScore + rdBoost * 0.6), 0, 100);
-
-      const maxDailyCapacity = Math.max(2, Math.round((state.sector.baseDailyDemand * 0.7 + opsCapacity * 1.4) * state.operations.capacityMultiplier));
-      const isPeak = state.sector.seasonalityPeakMonth.includes(((state.time.month - 1) % 12) + 1);
-      state.market.seasonMultiplier = isPeak ? 1.25 : 0.96;
-      state.market.seasonLabel = isPeak ? 'موسم ذروة' : 'موسم اعتيادي';
-
-      const avgCompPrice = state.market.competitors.reduce((s, c) => s + c.price, 0) / state.market.competitors.length;
-      const priceEffect = Math.pow(clamp(avgCompPrice / Math.max(1, state.operations.unitPrice), 0.55, 1.55), state.sector.demandElasticity);
-      const marketingEffect = 1 + Math.min(0.45, (state.operations.dailyMarketingBudget / Math.max(500, state.sector.basePrice * 2)) * 0.35) + salesBoost;
-      const repEffect = 0.7 + (state.operations.reputation / 100) * 0.55;
-
-      const rawDemand = state.sector.baseDailyDemand * loc.demandMult * cust.demandMult * diff.demandMult * state.market.seasonMultiplier * econMods.demandMultiplier * priceEffect * marketingEffect * repEffect;
-      const actualDemand = Math.max(0, Math.round(rawDemand * (0.9 + Math.random() * 0.2)));
-
-      const unitVarCost = round2(state.sector.basePrice * state.sector.variableCostRatio * econMods.variableCostMultiplier * (1 - Math.min(0.2, state.operations.efficiencyBonus)));
-
-      let unitsSold = Math.min(actualDemand, maxDailyCapacity);
-      if (state.sector.usesPhysicalInventory) {
-        const affordableFromInv = unitVarCost > 0 ? Math.floor(state.finance.inventoryValue / unitVarCost) : unitsSold;
-        if (affordableFromInv < unitsSold) {
-          unitsSold = affordableFromInv;
-          if (actualDemand > unitsSold) state.operations.customerSatisfaction = clamp(state.operations.customerSatisfaction - 1.5, 0, 100);
-        }
-      }
-
-      const dailyRevenue = round2(unitsSold * state.operations.unitPrice);
-      const dailyCogs = round2(unitsSold * unitVarCost);
-
-      earnRevenueSafe(state, dailyRevenue, cust.creditShare);
-      if (state.sector.usesPhysicalInventory && dailyCogs > 0) {
-        const drawn = Math.min(state.finance.inventoryValue, dailyCogs);
-        state.finance.inventoryValue = round2(state.finance.inventoryValue - drawn);
-        state.finance.retainedEarnings = round2(state.finance.retainedEarnings - drawn);
-        state.finance.monthVariableCost = round2(state.finance.monthVariableCost + drawn);
-      } else if (dailyCogs > 0) {
-        spendCashSafe(state, dailyCogs, 'monthVariableCost');
-      }
-
-      const dailySalaries = state.hr.staff.reduce((s, e) => s + (e.monthlySalary / 30) * (e.overtimeEnabled ? 1.25 : 1), 0);
-      const dailyOverhead = state.sector.fixedOverheadDaily * loc.costMult * diff.costMult * econMods.fixedCostMultiplier * (1 + (state.operations.branchesCount - 1) * 0.65);
-
-      spendCashSafe(state, dailySalaries + dailyOverhead, 'monthFixedCost');
-      spendCashSafe(state, state.operations.dailyMarketingBudget, 'monthMarketingCost');
-
-      if (state.finance.loans > 0) {
-        spendCashSafe(state, round2(state.finance.loans * (state.finance.loanInterestAnnual / 365)), 'monthInterestExpense');
-      }
-
-      if (state.finance.fixedAssets > 0) {
-        const dailyDep = round2(state.finance.fixedAssets * 0.0005);
-        state.finance.fixedAssets = round2(state.finance.fixedAssets - dailyDep);
-        state.finance.retainedEarnings = round2(state.finance.retainedEarnings - dailyDep);
-        state.finance.monthDepreciation = round2(state.finance.monthDepreciation + dailyDep);
-      }
-
-      if (state.finance.receivables > 5) {
-        const autoCollect = round2(state.finance.receivables * 0.18);
-        state.finance.receivables = round2(state.finance.receivables - autoCollect);
-        state.finance.cash = round2(state.finance.cash + autoCollect);
-      }
-
-      state.investments.externalPortfolio.forEach((inv) => {
-        const shock = (Math.random() * 2 - 1) * inv.volatility;
-        const prev = inv.currentValue;
-        inv.currentValue = round2(Math.max(0, prev * (1 + inv.expectedDailyMean + shock)));
-        const delta = round2(inv.currentValue - prev);
-        state.finance.externalInvestmentsValue = round2(Math.max(0, state.finance.externalInvestmentsValue + delta));
-        state.finance.retainedEarnings = round2(state.finance.retainedEarnings + delta);
-        state.finance.monthInvestmentGain = round2(state.finance.monthInvestmentGain + delta);
-      });
-
-      state.market.competitors.forEach((comp) => {
-        if (state.operations.unitPrice < comp.price * 0.9 && Math.random() < 0.3 * comp.aggression) {
-          comp.price = round2(Math.max(state.sector.basePrice * 0.75, comp.price * 0.97));
-        } else if (Math.random() < 0.12) {
-          comp.price = round2(comp.price * (0.99 + Math.random() * 0.03));
-        }
-      });
-      state.operations.marketShare = round2(clamp((priceEffect * marketingEffect * (state.operations.qualityScore / 60)) * 20, 4, 65));
-
-      const equity = state.finance.equityCapital + state.finance.retainedEarnings;
-      if (state.finance.cash <= 0 && state.finance.accountsPayable > equity * 0.5) {
-        state.finance.consecutiveDistressDays++;
-        state.hr.staff.forEach((e) => { e.morale = clamp(e.morale - 6, 0, 100); });
-      } else {
-        state.finance.consecutiveDistressDays = 0;
-      }
-
-      if (equity < -state.finance.equityCapital * 0.25 || state.finance.consecutiveDistressDays >= 10) {
-        state.status = 'bankrupt';
-        state.bankruptReason = equity < 0
-          ? 'تراكمت الخسائر وتجاوزت حقوق الملكية، مما أدى إلى إعسار مالي كامل.'
-          : 'عجز متواصل عن سداد الالتزامات والرواتب لمدة 10 أيام متتالية.';
-        addLog(state, `إعلان إفلاس الشركة: ${state.bankruptReason}`);
-      }
-
-      state.time.day++;
-      state.time.totalDays++;
-      state.time.hoursLeft = state.time.hoursPerDay;
-
-      if (Math.random() < 0.35 && state.orders.length < 4) state.orders.push(createClientOrder(state));
-      maybeGenerateDailyDecision(state, diff);
-      if (econData) checkAndAttachRealEconMemo(state, econData);
-
-      const monthEbt = state.finance.monthRevenue - state.finance.monthVariableCost - state.finance.monthFixedCost
-        - state.finance.monthMarketingCost - state.finance.monthInterestExpense - state.finance.monthDepreciation
-        - state.finance.monthOtherLoss + state.finance.monthInvestmentGain;
-
-      state.history.push({
-        totalDay: state.time.totalDays - 1,
-        label: `ش${state.time.month}-ي${state.time.day - 1}`,
-        dailyRevenue, cash: state.finance.cash, monthProfitToDate: round2(monthEbt)
-      });
-      if (state.history.length > 90) state.history.shift();
-
-      if (state.time.day > 30) {
-        closeMonth(state);
-        state.time.day = 1;
-        state.time.month++;
-      }
-
-      const invCheck = verifyAccountingInvariant(state);
-      if (!invCheck.balanced && Math.abs(invCheck.diff) < 0.2) {
-        state.finance.retainedEarnings = round2(state.finance.retainedEarnings + invCheck.diff);
-      }
-      return state;
-    }
-
-    function closeMonth(state) {
-      const f = state.finance;
-      const totalExpenses = round2(f.monthVariableCost + f.monthFixedCost + f.monthMarketingCost + f.monthInterestExpense + f.monthDepreciation + f.monthOtherLoss);
-      const ebt = round2(f.monthRevenue + f.monthInvestmentGain - totalExpenses);
-      const tax = ebt > 0 ? round2(ebt * f.taxRate) : 0;
-
-      if (tax > 0) {
-        if (f.cash >= tax) f.cash = round2(f.cash - tax);
-        else { f.taxPayable = round2(f.taxPayable + (tax - f.cash)); f.cash = 0; }
-        f.retainedEarnings = round2(f.retainedEarnings - tax);
-      }
-      const netProfit = round2(ebt - tax);
-
-      const equity = Math.max(1, f.equityCapital + f.retainedEarnings);
-      const debtRatio = f.loans / equity;
-      const avgMorale = state.hr.staff.length ? state.hr.staff.reduce((s, e) => s + e.morale, 0) / state.hr.staff.length : 50;
-      const avgFatigue = state.hr.staff.length ? state.hr.staff.reduce((s, e) => s + e.fatigue, 0) / state.hr.staff.length : 30;
-
-      const financialScore = clamp(Math.round(55 + (netProfit / Math.max(10000, f.equityCapital)) * 180 - debtRatio * 20), 10, 100);
-      const timeScore = clamp(Math.round(80 - state.stats.ordersLate * 12 + state.stats.delegationsUsed * 2), 15, 100);
-      const decisionScore = clamp(Math.round(60 + state.stats.decisionsMade * 3 - state.inbox.filter((m) => !m.resolved).length * 4), 15, 100);
-      const hrScore = clamp(Math.round(avgMorale * 0.7 + (100 - avgFatigue) * 0.3), 10, 100);
-      const planningScore = clamp(Math.round(55 + (state.operations.rdLevel * 5) + (f.accountsPayable === 0 ? 15 : -15)), 15, 100);
-      const riskScore = clamp(Math.round(85 - debtRatio * 35 - (f.cash < 15000 ? 25 : 0)), 10, 100);
-      const sustainabilityScore = clamp(Math.round((financialScore * 0.3 + hrScore * 0.25 + riskScore * 0.25 + state.operations.reputation * 0.2)), 10, 100);
-      const overall = Math.round((financialScore + timeScore + decisionScore + hrScore + planningScore + riskScore + sustainabilityScore) / 7);
-
-      state.evaluation = { financial: financialScore, timeManagement: timeScore, decisionMaking: decisionScore, hr: hrScore, planning: planningScore, riskManagement: riskScore, sustainability: sustainabilityScore, overall };
-
-      const strengths = [], mistakes = [];
-      if (netProfit > 0) strengths.push('تحقيق صافي ربح تشغيلي إيجابي هذا الشهر.');
-      else mistakes.push('تسجيل خسارة شهرية تتطلب مراجعة التسعير أو ضبط التكاليف.');
-      if (avgMorale >= 70 && avgFatigue < 50) strengths.push('توازن ممتاز في إدارة الموارد البشرية ومنع الإرهاق.');
-      else mistakes.push('ارتفاع إرهاق الموظفين أو تراجع معنوياتهم يهدد الإنتاجية.');
-      if (debtRatio > 0.8) mistakes.push('اعتماد مفرط على القروض والرافعة المالية رغم الفوائد المرتفعة.');
-      else strengths.push('هيكل ديون منضبط ومخاطر تمويلية تحت السيطرة.');
-      if (state.stats.ordersLate > 0) mistakes.push(`تأخر تسليم ${state.stats.ordersLate} طلبات نتيجة ضغط الوقت.`);
-
-      state.monthlyReports.unshift({
-        month: state.time.month, revenue: f.monthRevenue, expenses: totalExpenses, tax, netProfit,
-        endingCash: f.cash, overallScore: overall, strengths, mistakes
-      });
-      addLog(state, `إغلاق الشهر ${state.time.month}: صافي الربح ${netProfit.toLocaleString('ar-EG')}، التقييم العام ${overall}/100.`);
-
-      f.monthRevenue = 0; f.monthVariableCost = 0; f.monthFixedCost = 0; f.monthMarketingCost = 0;
-      f.monthInterestExpense = 0; f.monthDepreciation = 0; f.monthOtherLoss = 0; f.monthInvestmentGain = 0;
-    }
-
-    function getFinancialMetrics(state) {
-      const f = state.finance;
-      const totalExpenses = f.monthVariableCost + f.monthFixedCost + f.monthMarketingCost + f.monthInterestExpense + f.monthDepreciation + f.monthOtherLoss;
-      const ebt = f.monthRevenue + f.monthInvestmentGain - totalExpenses;
-      const equity = f.equityCapital + f.retainedEarnings;
-      const contributionMargin = Math.max(1, Math.max(1, state.operations.unitPrice) * (1 - clamp(state.sector.variableCostRatio, 0.1, 0.85)));
-      const breakEvenUnits = Math.ceil(Math.max(1000, f.monthFixedCost + f.monthMarketingCost + f.monthInterestExpense) / contributionMargin);
-      const roiPercent = round2(((equity - f.equityCapital) / Math.max(1, f.equityCapital)) * 100);
-      return { totalExpenses: round2(totalExpenses), ebt: round2(ebt), equity: round2(equity), breakEvenUnits, roiPercent, accountingCheck: verifyAccountingInvariant(state) };
-    }
-
-    global.BizSim = global.BizSim || {};
-    global.BizSim.Engine = { createCompany, performAction, resolveDecision, advanceDay, getFinancialMetrics, verifyAccountingInvariant };
-  })(window);
-  </script>
-
-  <!-- 5. اختبارات صح
+  <script defer src="core.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="ui.js"></script>
+</body>
+                                        </html>
